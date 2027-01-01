@@ -132,43 +132,107 @@ export function HeroDoodles() {
         />
       </svg>
 
-      {/* Top-Right: Free-floating molecular bond core & orbiting nodes */}
+      {/* Top-Right: Precision molecular lattice & neural context core */}
       <svg
-        className="absolute top-24 xl:top-28 right-[3%] xl:right-[5.5%] w-48 xl:w-56 h-auto text-neutral-400/75 dark:text-zinc-600"
-        viewBox="0 0 220 156"
+        className="absolute top-24 xl:top-28 right-[3%] xl:right-[5.5%] w-52 xl:w-60 h-auto text-neutral-400/75 dark:text-zinc-600"
+        viewBox="0 0 240 168"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <path d="M204 16h8M208 12v8" stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity="0.6" />
-        <path d="M8 136h8M12 132v8" stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity="0.55" />
-        {/* Dual angled orbital ellipses */}
-        <ellipse cx="110" cy="78" rx="84" ry="42" stroke="currentColor" strokeWidth="0.85" strokeDasharray="3 5" opacity="0.5" />
-        <ellipse cx="110" cy="78" rx="74" ry="30" stroke="#0597F1" strokeWidth="0.7" strokeDasharray="2 5" opacity="0.28" transform="rotate(-24 110 78)" />
-        {/* Isometric hexagonal bond core */}
+        {/* Corner architectural registration marks */}
+        <path d="M218 14h8M222 10v8" stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity="0.6" />
+        <path d="M12 148h8M16 144v8" stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity="0.55" />
+        <path d="M24 22h5M26.5 19.5v5" stroke="#0597F1" strokeWidth="0.9" strokeLinecap="round" opacity="0.45" />
+
+        {/* Layered orbital tracks with subtle calibration ticks */}
+        <ellipse cx="122" cy="84" rx="96" ry="44" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 5" opacity="0.46" />
+        <ellipse cx="122" cy="84" rx="82" ry="30" stroke="#0597F1" strokeWidth="0.75" strokeDasharray="2 5" opacity="0.34" transform="rotate(-22 122 84)" />
+        <ellipse cx="122" cy="84" rx="68" ry="24" stroke="#07AC86" strokeWidth="0.7" strokeDasharray="1.5 5" opacity="0.28" transform="rotate(20 122 84)" />
+
+        {/* Subtle orbit degree ticks */}
+        <line x1="122" y1="36" x2="122" y2="42" stroke="currentColor" strokeWidth="0.9" opacity="0.45" />
+        <line x1="122" y1="126" x2="122" y2="132" stroke="currentColor" strokeWidth="0.9" opacity="0.45" />
+        <line x1="22" y1="84" x2="28" y2="84" stroke="currentColor" strokeWidth="0.9" opacity="0.45" />
+        <line x1="216" y1="84" x2="222" y2="84" stroke="currentColor" strokeWidth="0.9" opacity="0.45" />
+
+        {/* Subtle curved synaptic bridge arcs connecting outer clusters */}
+        <path d="M46 52 Q 80 18 122 20" stroke="currentColor" strokeWidth="0.75" strokeDasharray="2 4" opacity="0.45" />
+        <path d="M122 146 Q 168 148 196 116" stroke="#07AC86" strokeWidth="0.75" strokeDasharray="2 4" opacity="0.4" />
+
+        {/* Secondary distant satellite ring (right-top) */}
+        <g transform="translate(194, 48)">
+          <polygon
+            points="0,-16 14,-8 14,8 0,16 -14,8 -14,-8"
+            className="fill-white/70 dark:fill-black/75"
+            stroke="#07AC86"
+            strokeOpacity="0.55"
+            strokeWidth="1.05"
+            strokeLinejoin="round"
+          />
+          <circle cx="0" cy="0" r="4.5" fill="#07AC86" fillOpacity="0.22" stroke="#07AC86" strokeWidth="0.9" strokeOpacity="0.75" />
+        </g>
+
+        {/* Secondary distant satellite ring (left-bottom) */}
+        <g transform="translate(46, 118)">
+          <polygon
+            points="0,-13 11,-6.5 11,6.5 0,13 -11,6.5 -11,-6.5"
+            className="fill-white/70 dark:fill-black/75"
+            stroke="#0597F1"
+            strokeOpacity="0.52"
+            strokeWidth="1"
+            strokeLinejoin="round"
+          />
+          <circle cx="0" cy="0" r="3" fill="#0597F1" fillOpacity="0.7" />
+        </g>
+
+        {/* Isometric bond arms from primary core */}
+        <line x1="122" y1="42" x2="122" y2="20" stroke="currentColor" strokeWidth="1.05" strokeDasharray="2 2.5" />
+        <line x1="158" y1="62" x2="180" y2="54" stroke="currentColor" strokeWidth="1.15" />
+        <line x1="158" y1="104" x2="192" y2="116" stroke="currentColor" strokeWidth="1.1" />
+        <line x1="86" y1="62" x2="48" y2="52" stroke="currentColor" strokeWidth="1.1" />
+        <line x1="86" y1="104" x2="57" y2="114" stroke="currentColor" strokeWidth="1.15" />
+        <line x1="122" y1="124" x2="122" y2="146" stroke="currentColor" strokeWidth="1.05" strokeDasharray="2 2.5" />
+
+        {/* Primary 3D isometric molecular prism */}
         <polygon
-          points="110,40 144,58 144,96 110,114 76,96 76,58"
-          className="fill-white/80 dark:fill-black/80"
+          points="122,42 158,62 158,104 122,124 86,104 86,62"
+          className="fill-white/90 dark:fill-black/90"
           stroke="currentColor"
-          strokeWidth="1.2"
+          strokeWidth="1.3"
           strokeLinejoin="round"
         />
-        <line x1="110" y1="49" x2="136" y2="63" stroke="currentColor" strokeWidth="0.85" opacity="0.55" />
-        <line x1="136" y1="91" x2="110" y2="105" stroke="currentColor" strokeWidth="0.85" opacity="0.55" />
-        <line x1="84" y1="91" x2="84" y2="63" stroke="currentColor" strokeWidth="0.85" opacity="0.55" />
-        {/* Outer bond arms */}
-        <line x1="110" y1="40" x2="110" y2="16" stroke="currentColor" strokeWidth="1" strokeDasharray="2 3" />
-        <line x1="144" y1="58" x2="180" y2="44" stroke="currentColor" strokeWidth="1" />
-        <line x1="144" y1="96" x2="178" y2="114" stroke="currentColor" strokeWidth="1" />
-        <line x1="76" y1="58" x2="40" y2="46" stroke="currentColor" strokeWidth="1" />
-        <line x1="76" y1="96" x2="42" y2="116" stroke="currentColor" strokeWidth="1" />
-        {/* Nodes */}
-        <circle cx="110" cy="77" r="10.5" fill="#0597F1" fillOpacity="0.14" stroke="#0597F1" strokeWidth="1.2" strokeOpacity="0.75" />
-        <circle cx="110" cy="77" r="3.5" fill="#07AC86" fillOpacity="0.9" />
-        <circle cx="110" cy="14" r="3.2" fill="#0597F1" fillOpacity="0.78" />
-        <circle cx="182" cy="43" r="5" className="fill-white dark:fill-black" stroke="#07AC86" strokeWidth="1.25" />
-        <circle cx="180" cy="115" r="3.5" fill="currentColor" />
-        <circle cx="38" cy="45" r="4.5" className="fill-white dark:fill-black" stroke="#0597F1" strokeWidth="1.2" />
-        <circle cx="40" cy="117" r="3.5" fill="#07AC86" fillOpacity="0.72" />
+        {/* Internal isometric depth facets */}
+        <line x1="122" y1="42" x2="122" y2="62" stroke="currentColor" strokeWidth="0.75" opacity="0.32" />
+        <line x1="158" y1="104" x2="140" y2="94" stroke="currentColor" strokeWidth="0.75" opacity="0.32" />
+        <line x1="86" y1="104" x2="104" y2="94" stroke="currentColor" strokeWidth="0.75" opacity="0.32" />
+
+        {/* Double-bond parallel inner ticks */}
+        <line x1="122" y1="51" x2="150" y2="67" stroke="#0597F1" strokeWidth="0.95" strokeOpacity="0.45" />
+        <line x1="150" y1="99" x2="122" y2="115" stroke="#07AC86" strokeWidth="0.95" strokeOpacity="0.45" />
+        <line x1="94" y1="99" x2="94" y2="67" stroke="currentColor" strokeWidth="0.95" strokeOpacity="0.42" />
+
+        {/* Central resonance ring & precision AI core */}
+        <circle cx="122" cy="83" r="21" stroke="currentColor" strokeWidth="0.85" strokeDasharray="2 3" opacity="0.42" />
+        <circle cx="122" cy="83" r="13.5" fill="#0597F1" fillOpacity="0.12" stroke="#0597F1" strokeWidth="1.25" strokeOpacity="0.82" />
+        <path d="M122 65v6M122 95v6M104 83h6M134 83h6" stroke="#0597F1" strokeWidth="0.85" strokeOpacity="0.45" strokeLinecap="round" />
+        <circle cx="122" cy="83" r="5" fill="#07AC86" fillOpacity="0.22" stroke="#07AC86" strokeWidth="1.1" strokeOpacity="0.9" />
+        <circle cx="122" cy="83" r="2.2" fill="#07AC86" />
+
+        {/* Primary vertex nodes */}
+        <circle cx="122" cy="42" r="2.4" className="fill-white dark:fill-black" stroke="currentColor" strokeWidth="1.1" />
+        <circle cx="158" cy="62" r="2.4" className="fill-white dark:fill-black" stroke="currentColor" strokeWidth="1.1" />
+        <circle cx="158" cy="104" r="2.4" className="fill-white dark:fill-black" stroke="currentColor" strokeWidth="1.1" />
+        <circle cx="122" cy="124" r="2.4" className="fill-white dark:fill-black" stroke="currentColor" strokeWidth="1.1" />
+        <circle cx="86" cy="104" r="2.4" className="fill-white dark:fill-black" stroke="currentColor" strokeWidth="1.1" />
+        <circle cx="86" cy="62" r="2.4" className="fill-white dark:fill-black" stroke="currentColor" strokeWidth="1.1" />
+
+        {/* Outer terminal nodes */}
+        <circle cx="122" cy="20" r="3.6" fill="#0597F1" fillOpacity="0.82" />
+        <circle cx="122" cy="20" r="6.5" stroke="#0597F1" strokeWidth="0.7" strokeOpacity="0.32" />
+        <circle cx="46" cy="52" r="4.5" className="fill-white dark:fill-black" stroke="#0597F1" strokeWidth="1.2" />
+        <circle cx="46" cy="52" r="1.8" fill="#0597F1" fillOpacity="0.8" />
+        <circle cx="195" cy="117" r="3.6" fill="#07AC86" fillOpacity="0.78" />
+        <rect x="119" y="143" width="6" height="6" rx="1" transform="rotate(45 122 146)" className="fill-white dark:fill-black" stroke="#07AC86" strokeWidth="1.15" />
       </svg>
 
       {/* Bottom-Right: Free-floating radial adherence dial + floating capsule */}

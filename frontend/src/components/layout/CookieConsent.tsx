@@ -31,8 +31,8 @@ function readConsent(): ConsentChoice | null {
 }
 
 /**
- * Clean, formal cookie and browser storage consent banner.
- * Discloses essential vs. preference storage without dark patterns.
+ * Low-profile, formal cookie and browser storage consent bar.
+ * Sits centered along the bottom edge so it never obscures hero CTAs or badges.
  */
 export function CookieConsent() {
   const [visible, setVisible] = useState(false)
@@ -60,50 +60,45 @@ export function CookieConsent() {
       role="dialog"
       aria-live="polite"
       aria-label="Cookie and storage notice"
-      className="fixed bottom-20 md:bottom-5 left-3 right-3 sm:left-auto sm:right-5 sm:max-w-md z-50 rounded-2xl border border-neutral-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md p-5 shadow-[0_16px_48px_rgba(15,23,42,0.12)] dark:shadow-[0_18px_52px_rgba(0,0,0,0.6)]"
+      className="fixed bottom-20 md:bottom-4 left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-[min(780px,calc(100vw-2rem))] z-50 rounded-2xl border border-neutral-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md px-4 py-3 shadow-[0_12px_36px_rgba(15,23,42,0.12)] dark:shadow-[0_14px_40px_rgba(0,0,0,0.65)]"
     >
-      <div className="flex items-start gap-3">
-        <div className="mt-0.5 h-9 w-9 rounded-xl bg-neutral-100 dark:bg-zinc-900 border border-neutral-200 dark:border-zinc-800 flex items-center justify-center shrink-0">
-          <Cookie className="h-4 w-4 text-neutral-700 dark:text-zinc-300" />
-        </div>
-        <div className="min-w-0 flex-1">
-          <h2 className="text-sm font-semibold text-foreground mb-1">
-            Cookies &amp; Local Storage
-          </h2>
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+        <div className="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
+          <Cookie className="h-4 w-4 text-neutral-600 dark:text-zinc-400 shrink-0 mt-0.5 sm:mt-0" />
           <p className="text-xs text-neutral-600 dark:text-zinc-400 leading-relaxed">
-            CareFlow AI uses essential cookies and browser storage for sign-in sessions, language preference, and security. Optional preference storage remembers your theme and translation settings. We do not use advertising trackers.{" "}
+            Essential cookies &amp; storage keep sign-in and language settings working; preferences remember your theme. No ad trackers.{" "}
             <Link
               href="/cookies"
-              className="text-sky-600 dark:text-sky-400 underline underline-offset-2 hover:opacity-80"
+              className="text-sky-600 dark:text-sky-400 underline underline-offset-2 hover:opacity-80 whitespace-nowrap"
             >
               Cookie Policy
             </Link>{" "}
             ·{" "}
             <Link
               href="/privacy"
-              className="text-sky-600 dark:text-sky-400 underline underline-offset-2 hover:opacity-80"
+              className="text-sky-600 dark:text-sky-400 underline underline-offset-2 hover:opacity-80 whitespace-nowrap"
             >
               Privacy
             </Link>
           </p>
         </div>
-      </div>
 
-      <div className="mt-4 flex items-center justify-end gap-2">
-        <button
-          type="button"
-          onClick={() => handleChoice("essential")}
-          className="px-3.5 py-2 rounded-lg text-xs font-medium border border-neutral-300 dark:border-zinc-700 text-foreground hover:bg-neutral-100 dark:hover:bg-zinc-900 transition-colors"
-        >
-          Essential Only
-        </button>
-        <button
-          type="button"
-          onClick={() => handleChoice("all")}
-          className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors"
-        >
-          Accept All
-        </button>
+        <div className="flex items-center justify-end gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => handleChoice("essential")}
+            className="px-3 py-1.5 rounded-lg text-xs font-medium border border-neutral-300 dark:border-zinc-700 text-foreground hover:bg-neutral-100 dark:hover:bg-zinc-900 transition-colors whitespace-nowrap"
+          >
+            Essential Only
+          </button>
+          <button
+            type="button"
+            onClick={() => handleChoice("all")}
+            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors whitespace-nowrap"
+          >
+            Accept All
+          </button>
+        </div>
       </div>
     </div>
   )
