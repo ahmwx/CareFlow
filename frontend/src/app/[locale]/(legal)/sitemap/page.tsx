@@ -63,11 +63,14 @@ export default function HtmlSitemapPage() {
 
         <section>
           <h2>Machine-Readable Indexes</h2>
+          <p className="text-xs text-neutral-500 dark:text-zinc-500 mb-3">
+            These files are formatted for search engines and AI crawlers; browsers display XML files as plain text.
+          </p>
           <ul className="!list-none !pl-0 space-y-2.5">
-            <li><a href="/sitemap.xml">XML Sitemap (/sitemap.xml)</a></li>
-            <li><a href="/robots.txt">Robots Policy (/robots.txt)</a></li>
-            <li><a href="/llms.txt">AI Overview (/llms.txt)</a></li>
-            <li><a href="/manifest.webmanifest">Web App Manifest (/manifest.webmanifest)</a></li>
+            <li><a href="/sitemap.xml" target="_blank" rel="noreferrer">XML Sitemap (/sitemap.xml)</a></li>
+            <li><a href="/robots.txt" target="_blank" rel="noreferrer">Robots Policy (/robots.txt)</a></li>
+            <li><a href="/llms.txt" target="_blank" rel="noreferrer">AI Overview (/llms.txt)</a></li>
+            <li><a href="/manifest.webmanifest" target="_blank" rel="noreferrer">Web App Manifest (/manifest.webmanifest)</a></li>
           </ul>
         </section>
       </div>

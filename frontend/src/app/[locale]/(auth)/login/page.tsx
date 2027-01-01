@@ -312,6 +312,14 @@ export default function LoginPage() {
           </Link>
          </p>
         </div>
+
+        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pt-2 text-[11px] text-slate-500 dark:text-zinc-500">
+         <Link href="/privacy" className="hover:text-foreground hover:underline">Privacy Policy</Link>
+         <span aria-hidden="true">·</span>
+         <Link href="/terms" className="hover:text-foreground hover:underline">Terms of Service</Link>
+         <span aria-hidden="true">·</span>
+         <Link href="/medical-disclaimer" className="hover:text-foreground hover:underline">Disclaimer</Link>
+        </div>
        </div>
 
      </div>

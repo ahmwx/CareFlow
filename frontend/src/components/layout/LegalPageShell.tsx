@@ -2,6 +2,7 @@ import { Link } from "@/i18n/routing"
 import Image from "next/image"
 import { ArrowLeft, ChevronRight, Heart } from "lucide-react"
 import { IN } from "country-flag-icons/react/3x2"
+import { ThemeToggle } from "@/components/ui/theme-toggle"
 
 interface LegalPageShellProps {
   eyebrow: string
@@ -29,29 +30,32 @@ export function LegalPageShell({
 }: LegalPageShellProps) {
   return (
     <div className="min-h-screen bg-white dark:bg-black text-foreground flex flex-col font-sans transition-colors duration-300">
-      {/* Minimal lightweight header — no marketing navbar or framer-motion */}
-      <header className="border-b border-neutral-200 dark:border-zinc-900 bg-white dark:bg-black">
-        <div className="max-w-3xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+      {/* Clean full-width document header aligned with landing layout */}
+      <header className="sticky top-0 z-40 border-b border-neutral-200 dark:border-zinc-900 bg-white/90 dark:bg-black/90 backdrop-blur-md">
+        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2 shrink-0">
             <Image
               src="/favicon.svg"
               alt="CareFlow AI Logo"
-              width={26}
-              height={26}
-              className="h-6 w-6"
+              width={28}
+              height={28}
+              className="h-7 w-7"
             />
-            <span className="font-brand text-base font-bold tracking-tight text-foreground">
+            <span className="font-brand text-lg font-bold tracking-tight text-foreground whitespace-nowrap">
               CareFlow <span className="text-sky-500 dark:text-sky-400">AI</span>
             </span>
           </Link>
 
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-neutral-600 dark:text-zinc-400 hover:text-foreground transition-colors whitespace-nowrap"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Home
-          </Link>
+          <div className="flex items-center gap-3 shrink-0">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-neutral-600 dark:text-zinc-400 hover:text-foreground transition-colors whitespace-nowrap"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to Home
+            </Link>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
@@ -89,9 +93,9 @@ export function LegalPageShell({
         </div>
       </main>
 
-      {/* Compact single-row legal footer */}
+      {/* Compact legal footer aligned with header */}
       <footer className="border-t border-neutral-200 dark:border-zinc-900 bg-neutral-50/70 dark:bg-black py-8 px-6">
-        <div className="max-w-3xl mx-auto flex flex-col gap-5">
+        <div className="max-w-6xl mx-auto flex flex-col gap-5">
           <nav
             aria-label="Legal navigation"
             className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-neutral-600 dark:text-zinc-400"

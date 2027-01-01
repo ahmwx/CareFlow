@@ -428,7 +428,15 @@ function RegisterContent() {
           {...register("terms", { required: "You must accept the terms" })}
          />
          <label htmlFor="terms" className="text-xs text-slate-600 dark:text-zinc-400 cursor-pointer leading-tight">
-          I agree to CareFlow's <Link href="#" className="text-sky-600 dark:text-sky-400 font-semibold hover:underline">Terms of Service</Link> and <Link href="#" className="text-sky-600 dark:text-sky-400 font-semibold hover:underline">Privacy Policy</Link>.
+          I agree to CareFlow&apos;s{" "}
+          <Link href="/terms" target="_blank" rel="noreferrer" className="text-sky-600 dark:text-sky-400 font-semibold hover:underline">
+           Terms of Service
+          </Link>{" "}
+          and{" "}
+          <Link href="/privacy" target="_blank" rel="noreferrer" className="text-sky-600 dark:text-sky-400 font-semibold hover:underline">
+           Privacy Policy
+          </Link>
+          .
          </label>
         </div>
         {errors.terms && <p className="text-xs text-red-500 font-medium ml-1">{errors.terms.message}</p>}
