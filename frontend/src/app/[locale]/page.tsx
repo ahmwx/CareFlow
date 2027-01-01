@@ -21,6 +21,7 @@ import {
  FileKey
 } from "lucide-react"
 
+import { IN } from "country-flag-icons/react/3x2"
 import { LandingNavbar } from "@/components/layout/LandingNavbar"
 import { LandingFooter } from "@/components/layout/LandingFooter"
 import { LandingBackground } from "@/components/layout/LandingBackground"
@@ -115,9 +116,9 @@ export default function LandingPage() {
     {/* Premium Ambient Dark Mode Glow */}
     <div className="hidden dark:block absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-sky-900/20 rounded-full blur-[120px] pointer-events-none -z-10" />
     <div className="max-w-6xl mx-auto px-6 text-center relative z-10">
-     <div className="inline-flex items-center gap-2 bg-sky-50 border border-sky-200 text-sky-700 text-xs font-semibold px-4 py-1.5 rounded-full mb-8 animate-fade-in-up">
-      <MapPin className="h-3.5 w-3.5" />
-      {t("badgeText")}
+     <div className="inline-flex items-center gap-2 bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800/70 text-sky-700 dark:text-sky-300 text-xs font-semibold px-4 py-1.5 rounded-full mb-8 animate-fade-in-up transition-colors duration-300">
+      <IN title="India" className="h-3.5 w-5 rounded-[2px] ring-1 ring-black/10 dark:ring-white/15 shrink-0" />
+      <span>{t("badgeText")}</span>
      </div>
 
      <h1 className="text-5xl md:text-7xl font-extrabold text-foreground tracking-tight leading-[1.1] mb-6 animate-fade-in-up-delay-1">
