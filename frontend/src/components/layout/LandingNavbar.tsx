@@ -1,10 +1,8 @@
 "use client"
 
-import { useState, useEffect } from "react"
 import { Link } from "@/i18n/routing"
 import Image from "next/image"
-import { cn } from "@/lib/utils"
-import { motion, useScroll, useTransform } from "framer-motion"
+import { motion, useScroll, useSpring, useTransform } from "framer-motion"
 
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { LanguageSwitcher } from "@/components/ui/language-switcher"
@@ -13,29 +11,31 @@ import { useTranslations } from "next-intl"
 export function LandingNavbar() {
  const { scrollY } = useScroll()
 
- // Smooth pill transition with concentric right/top/bottom padding when scrolled
- const navMaxWidth = useTransform(scrollY, [0, 150], ["1040px", "800px"])
- const navLeftPx = useTransform(scrollY, [0, 150], ["16px", "22px"])
- const navRightPx = useTransform(scrollY, [0, 150], ["16px", "6px"])
- const navPy = useTransform(scrollY, [0, 150], ["8px", "6px"])
- const navRadius = useTransform(scrollY, [0, 150], ["12px", "9999px"])
- const btnRadius = useTransform(scrollY, [0, 150], ["8px", "9999px"])
- const bgOpacity = useTransform(scrollY, [0, 150], [0, 1])
- const navShadow = useTransform(
-  scrollY,
-  [0, 150],
-  ["0px 0px 0px rgba(0,0,0,0)", "0px 8px 30px rgba(0,0,0,0.08)"]
- )
- const logoSize = useTransform(scrollY, [0, 150], [32, 28])
+ // Spring-damped scroll value eliminates discrete mouse-wheel stepping for silky motion
+ const smoothScroll = useSpring(scrollY, {
+  stiffness: 180,
+  damping: 32,
+  mass: 0.45,
+  restDelta: 0.5,
+ })
 
- const [isScrolled, setIsScrolled] = useState(false)
- useEffect(() => {
-  // Sync immediately on mount so scroll-restoration at the footer stays pill-shaped
-  setIsScrolled(scrollY.get() > 50)
-  return scrollY.on("change", (latest) => {
-   setIsScrolled(latest > 50)
-  })
- }, [scrollY])
+ // Continuous smooth morph from full header to concentric floating pill over 0..180px
+ const navMaxWidth = useTransform(smoothScroll, [0, 180], ["1040px", "800px"])
+ const navLeftPx = useTransform(smoothScroll, [0, 180], ["16px", "22px"])
+ const navRightPx = useTransform(smoothScroll, [0, 180], ["16px", "6px"])
+ const navPy = useTransform(smoothScroll, [0, 180], ["8px", "6px"])
+ const navRadius = useTransform(smoothScroll, [0, 180], ["12px", "9999px"])
+ const btnRadius = useTransform(smoothScroll, [0, 180], ["8px", "9999px"])
+ const btnPx = useTransform(smoothScroll, [0, 180], ["20px", "16px"])
+ const btnPy = useTransform(smoothScroll, [0, 180], ["10px", "8px"])
+ const bgOpacity = useTransform(smoothScroll, [0, 140], [0, 1])
+ const borderOpacity = useTransform(smoothScroll, [0, 140], [0, 1])
+ const navShadow = useTransform(
+  smoothScroll,
+  [0, 180],
+  ["0px 0px 0px rgba(0,0,0,0)", "0px 10px 34px rgba(0,0,0,0.09)"]
+ )
+ const logoSize = useTransform(smoothScroll, [0, 180], [32, 28])
 
  const tAuth = useTranslations("Auth")
 
@@ -53,15 +53,22 @@ export function LandingNavbar() {
       borderRadius: navRadius,
       boxShadow: navShadow,
      }}
-     className="pointer-events-auto flex-1 min-w-0 lg:flex-none lg:w-[calc(100vw-240px)] flex items-center justify-between gap-2 relative z-10"
+     className="pointer-events-auto flex-1 min-w-0 lg:flex-none lg:w-[calc(100vw-240px)] flex items-center justify-between gap-2 relative z-10 will-change-[max-width,padding,border-radius]"
     >
-     {/* Animated background to avoid interpolating CSS variables */}
+     {/* Animated surface layer so backdrop-blur + border fade in fluidly */}
      <motion.div
       style={{
        opacity: bgOpacity,
        borderRadius: navRadius,
       }}
-      className="absolute inset-0 bg-card/95 border border-border backdrop-blur-xl -z-10"
+      className="absolute inset-0 bg-card/90 backdrop-blur-xl -z-10 will-change-[opacity,border-radius]"
+     />
+     <motion.div
+      style={{
+       opacity: borderOpacity,
+       borderRadius: navRadius,
+      }}
+      className="pointer-events-none absolute inset-0 border border-border -z-10"
      />
 
      {/* Logo */}
@@ -80,7 +87,7 @@ export function LandingNavbar() {
       </span>
      </Link>
 
-     {/* Nav Links — pinned dead-center on the viewport (50% of centered nav) */}
+     {/* Nav Links — pinned dead-center on the viewport */}
      <div className="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium text-slate-600 dark:text-slate-300 lg:absolute lg:left-1/2 lg:-translate-x-1/2 whitespace-nowrap">
       <a href="#features" className="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Features</a>
       <a href="#how-it-works" className="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">How It Works</a>
@@ -88,7 +95,7 @@ export function LandingNavbar() {
       <a href="#faq" className="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">FAQ</a>
      </div>
 
-     {/* CTA Buttons */}
+     {/* CTA Buttons — continuously interpolated padding & radius (zero snap on scroll or refresh) */}
      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
       <Link
        href="/login"
@@ -96,15 +103,20 @@ export function LandingNavbar() {
       >
        {tAuth("signIn")}
       </Link>
-      <motion.div style={{ borderRadius: btnRadius }} className="overflow-hidden">
+      <motion.div
+       style={{ borderRadius: btnRadius }}
+       className="btn-glow overflow-hidden will-change-[border-radius] bg-sky-500 hover:bg-sky-600 dark:bg-sky-500 dark:hover:bg-sky-400 transition-colors"
+      >
        <Link
         href="/register"
-        className={cn(
-         "btn-glow text-xs sm:text-sm font-semibold bg-sky-500 text-white shadow-sm hover:bg-sky-600 dark:bg-sky-500 dark:hover:bg-sky-400 transition-colors whitespace-nowrap text-center inline-flex items-center justify-center rounded-[inherit]",
-         isScrolled ? "px-4 py-2" : "px-3 sm:px-5 py-2 sm:py-2.5"
-        )}
+        className="block text-xs sm:text-sm font-semibold text-white shadow-sm whitespace-nowrap text-center"
        >
-        {tAuth("signUp")}
+        <motion.span
+         style={{ paddingLeft: btnPx, paddingRight: btnPx, paddingTop: btnPy, paddingBottom: btnPy }}
+         className="inline-flex items-center justify-center"
+        >
+         {tAuth("signUp")}
+        </motion.span>
        </Link>
       </motion.div>
      </div>
