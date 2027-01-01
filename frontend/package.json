@@ -1,6 +1,13 @@
 {
-  "name": "frontend",
-  "version": "0.1.0",
+  "name": "careflow-web",
+  "version": "1.0.0",
+  "description": "AI-assisted health management platform for medical records, report analysis, and care coordination.",
+  "license": "MIT",
+  "homepage": "https://careflowhealth.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ahmwx/CareFlow.git"
+  },
   "private": true,
   "scripts": {
     "dev": "next dev",
