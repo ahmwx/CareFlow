@@ -29,7 +29,7 @@
 ## Overview
 
 > [!NOTE]
-> Development of this platform is continuing in **CareFlow Kin** (private repository), an Expo mobile application extending CareFlow to both iOS and Android.
+> Development of this platform is continuing in **CareFlow Kin** (private repository), an Expo mobile application extending CareFlow specifically centered around elderly care to both iOS and Android.
 
 **CareFlow** is a privacy-focused health management platform that centralizes medical timelines, extracts structured data from uploaded medical reports using OCR and LLMs, tracks medication adherence, and provides a context-aware assistant (CareBot) grounded in the user's medical history.
 
