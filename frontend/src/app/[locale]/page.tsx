@@ -26,11 +26,11 @@ import { LandingNavbar } from "@/components/layout/LandingNavbar"
 import { LandingFooter } from "@/components/layout/LandingFooter"
 import { LandingBackground } from "@/components/layout/LandingBackground"
 import { HeroDoodles } from "@/components/layout/HeroDoodles"
+import { UseCasesSection } from "@/components/layout/UseCasesSection"
 import { TiltFeatureCard } from "@/components/ui/TiltFeatureCard"
 import { FAQAccordion } from "@/components/ui/FAQAccordion"
 import { EcgLineAnimation } from "@/components/ui/EcgLineAnimation"
 import { ShowstopperFeature } from "@/components/ui/ShowstopperFeature"
-import { OpenPeepAvatar } from "@/components/shared/OpenPeepAvatar"
 import { useEffect } from "react"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
@@ -95,16 +95,6 @@ export default function LandingPage() {
   { icon: Shield, title: t("feature4Title"), desc: t("feature4Desc") },
   { icon: CalendarDays, title: t("feature5Title"), desc: t("feature5Desc") },
   { icon: Stethoscope, title: t("feature6Title"), desc: t("feature6Desc") },
- ]
-
- const testimonials = [
-  { quote: "I finally understand what my thyroid reports mean without waiting 3 hours at the clinic.", author: "Priya S.", role: "Patient", avatarId: "female-young", gender: "female" },
-  { quote: "The medication reminders literally saved my father's life. The interface is so simple even he uses it.", author: "Rahul M.", role: "Caregiver", avatarId: "male-adult", gender: "male" },
-  { quote: "CareFlow gives my patients clarity between consultations. It reinforces clinical compliance.", author: "Dr. Ananya Sen", role: "Cardiologist", avatarId: "doctor-female", gender: "female" },
-  { quote: "CareFlow helped me find a PM-JAY hospital for my surgery in minutes. Absolutely incredible.", author: "Amit K.", role: "Patient", avatarId: "male-young", gender: "male" },
-  { quote: "The best part is having all my lab reports in one timeline. No more carrying paper files.", author: "Sunita D.", role: "Senior Patient", avatarId: "female-elder", gender: "female" },
-  { quote: "The AI summary helps me spot trends in patient biomarkers before writing prescriptions.", author: "Dr. Rajesh V.", role: "General Physician", avatarId: "doctor-male", gender: "male" },
-  { quote: "I trust the AI more than Google. It's specific to my actual reports, not general symptoms.", author: "Vikram R.", role: "Patient", avatarId: "male-adult", gender: "male" },
  ]
 
  return (
@@ -307,45 +297,8 @@ export default function LandingPage() {
     </div>
    </section>
 
-   {/* ── Testimonials (Infinite Marquee) ── */}
-   <section id="testimonials" className="py-32 relative overflow-hidden">
-    <div className="max-w-6xl mx-auto px-6 relative z-10 mb-16">
-     <div className="text-center">
-      <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4">Patient Stories</h2>
-      <p className="text-slate-500 dark:text-slate-400 text-xl">See how CareFlow AI is changing lives.</p>
-     </div>
-    </div>
-
-    <div className="flex w-[200vw] animate-[marquee_40s_linear_infinite] hover:[animation-play-state:paused] gap-8 px-4">
-     {/* Double the array for seamless infinite scroll */}
-     {[...testimonials, ...testimonials].map((test, i) => (
-      <div key={i} className="w-[84vw] max-w-[400px] shrink-0 bg-white dark:bg-zinc-950 border border-neutral-200 dark:border-zinc-800 p-6 sm:p-8 rounded-3xl shadow-sm hover:shadow-md dark:hover:shadow-none hover:-translate-y-1 transition-all duration-300">
-       <div className="text-4xl text-neutral-200 dark:text-zinc-800 font-serif mb-4">&ldquo;</div>
-       <p className="text-neutral-700 dark:text-zinc-200 text-lg leading-relaxed mb-8 italic">&ldquo;{test.quote}&rdquo;</p>
-       <div className="flex items-center gap-4">
-        <OpenPeepAvatar
-          avatarId={test.avatarId}
-          name={test.author}
-          gender={test.gender}
-          role={test.role}
-          size="md"
-        />
-        <div>
-         <h4 className="font-semibold text-foreground">{test.author}</h4>
-         <p className="text-sm text-slate-500 dark:text-slate-400">{test.role}</p>
-        </div>
-       </div>
-      </div>
-     ))}
-    </div>
-
-    <style dangerouslySetInnerHTML={{__html: `
-     @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-     }
-    `}} />
-   </section>
+   {/* ── Who It's Built For (Use Cases) ── */}
+   <UseCasesSection />
 
    {/* ── FAQ ── */}
    <section id="faq" className="py-28 bg-neutral-50/60 dark:bg-zinc-950/70 transition-colors duration-300">

@@ -33,7 +33,7 @@ const sections = [
       { label: "Features", href: "/#features" },
       { label: "How It Works", href: "/#how-it-works" },
       { label: "Security & Privacy", href: "/#security" },
-      { label: "Patient Stories", href: "/#testimonials" },
+      { label: "Who It's Built For", href: "/#use-cases" },
       { label: "Frequently Asked Questions", href: "/#faq" },
     ],
   },

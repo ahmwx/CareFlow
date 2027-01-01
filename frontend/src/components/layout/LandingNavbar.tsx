@@ -91,7 +91,7 @@ export function LandingNavbar() {
      <div className="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium text-slate-600 dark:text-slate-300 lg:absolute lg:left-1/2 lg:-translate-x-1/2 whitespace-nowrap">
       <a href="#features" className="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Features</a>
       <a href="#how-it-works" className="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">How It Works</a>
-      <a href="#testimonials" className="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Stories</a>
+      <a href="#use-cases" className="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Use Cases</a>
       <a href="#faq" className="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">FAQ</a>
      </div>
 

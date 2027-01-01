@@ -37,6 +37,7 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
  subsets: ["devanagari"],
  variable: "--font-devanagari",
  display: "swap",
+ preload: false,
 })
 
 const notoNastaliqUrdu = Noto_Nastaliq_Urdu({
@@ -44,30 +45,35 @@ const notoNastaliqUrdu = Noto_Nastaliq_Urdu({
  subsets: ["arabic"],
  variable: "--font-urdu",
  display: "swap",
+ preload: false,
 })
 
 const notoSansTelugu = Noto_Sans_Telugu({
  subsets: ["telugu"],
  variable: "--font-telugu",
  display: "swap",
+ preload: false,
 })
 
 const notoSansGujarati = Noto_Sans_Gujarati({
  subsets: ["gujarati"],
  variable: "--font-gujarati",
  display: "swap",
+ preload: false,
 })
 
 const notoSansTamil = Noto_Sans_Tamil({
  subsets: ["tamil"],
  variable: "--font-tamil",
  display: "swap",
+ preload: false,
 })
 
 const notoSansBengali = Noto_Sans_Bengali({
  subsets: ["bengali"],
  variable: "--font-bengali",
  display: "swap",
+ preload: false,
 })
 
 import { routing } from "@/i18n/routing"
@@ -202,24 +208,28 @@ export default async function RootLayout({
     locale === 'ta' ? 'font-tamil' :
     locale === 'bn' ? 'font-bengali' : 'font-sans'
    } antialiased`} suppressHydrationWarning>
-    <Script
-     src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
-     strategy="lazyOnload"
-    />
-    <Script
-     id="google-translate-init"
-     strategy="lazyOnload"
-     dangerouslySetInnerHTML={{
-      __html: `
-       function googleTranslateElementInit() {
-        new google.translate.TranslateElement({
-         pageLanguage: 'en',
-         autoDisplay: false
-        }, 'google_translate_element');
-       }
-      `,
-     }}
-    />
+    {locale !== "en" && (
+     <>
+      <Script
+       src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+       strategy="lazyOnload"
+      />
+      <Script
+       id="google-translate-init"
+       strategy="lazyOnload"
+       dangerouslySetInnerHTML={{
+        __html: `
+         function googleTranslateElementInit() {
+          new google.translate.TranslateElement({
+           pageLanguage: 'en',
+           autoDisplay: false
+          }, 'google_translate_element');
+         }
+        `,
+       }}
+      />
+     </>
+    )}
     <ThemeProvider
      attribute="class"
      defaultTheme="system"
