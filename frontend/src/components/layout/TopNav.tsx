@@ -61,13 +61,13 @@ export function TopNav() {
  const unreadCount = notifications.filter(n => !n.isRead).length
 
  return (
-  <header className="h-16 border-b border-border bg-background/80 backdrop-blur-md flex items-center justify-between px-6 sticky top-0 z-10 shadow-sm transition-colors duration-300">
-   <div className="flex flex-col">
-    <h2 className="text-base font-semibold text-foreground leading-tight">{title}</h2>
-    <p className="text-xs text-slate-500 font-medium">{greeting}, {user?.name?.split(" ")[0] || "User"}</p>
+  <header className="h-16 border-b border-border bg-background/80 backdrop-blur-md flex items-center justify-between gap-2 px-3 sm:px-6 sticky top-0 z-10 shadow-sm transition-colors duration-300">
+   <div className="flex flex-col min-w-0">
+    <h2 className="text-sm sm:text-base font-semibold text-foreground leading-tight truncate">{title}</h2>
+    <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">{greeting}, {user?.name?.split(" ")[0] || "User"}</p>
    </div>
 
-   <div className="flex items-center gap-4">
+   <div className="flex items-center gap-1.5 sm:gap-4 shrink-0">
     {/* Notification Bell with Popover */}
     <Popover>
      <PopoverTrigger aria-label="Notifications" className="relative p-2 text-slate-500 hover:text-sky-500 hover:bg-sky-50 dark:hover:bg-sky-900/20 rounded-xl transition-all duration-300 group">
@@ -78,7 +78,7 @@ export function TopNav() {
        />
       )}
      </PopoverTrigger>
-     <PopoverContent className="w-[380px] p-0 mr-6 mt-2 shadow-2xl border-border/40 dark:border-[#27272a] backdrop-blur-3xl bg-white/95 dark:bg-black/95 rounded-2xl overflow-hidden" align="end">
+     <PopoverContent className="w-[min(380px,calc(100vw-1.5rem))] p-0 sm:mr-6 mt-2 shadow-2xl border-border/40 dark:border-[#27272a] backdrop-blur-3xl bg-white/95 dark:bg-black/95 rounded-2xl overflow-hidden" align="end">
       <div className="p-4 border-b border-border/50 dark:border-[#27272a] flex items-center justify-between bg-slate-50/50 dark:bg-black/50">
        <div className="flex items-center gap-3">
         <h3 className="font-heading font-bold text-foreground text-lg tracking-tight">Notifications</h3>

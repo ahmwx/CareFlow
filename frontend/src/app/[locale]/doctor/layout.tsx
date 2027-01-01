@@ -7,6 +7,7 @@ import { useAuthStore } from "@/store/authStore"
 import { ErrorBoundary } from "@/components/ErrorBoundary"
 import { DoctorSidebar } from "@/components/layout/DoctorSidebar"
 import { DoctorTopNav } from "@/components/layout/DoctorTopNav"
+import { DoctorMobileNav } from "@/components/layout/DoctorMobileNav"
 
 export default function DoctorLayout({ children }: { children: React.ReactNode }) {
  const user = useAuthStore((state) => state.user)
@@ -69,14 +70,15 @@ export default function DoctorLayout({ children }: { children: React.ReactNode }
  if (!token || (user?.role !== "provider" && user?.role !== "doctor" && user?.role !== "admin")) return null
 
   return (
-   <div className="flex h-screen overflow-hidden bg-background">
+   <div className="flex h-[100dvh] overflow-hidden bg-background">
     <DoctorSidebar />
-    <div className="flex-1 flex flex-col min-w-0 h-screen">
+    <div className="flex-1 flex flex-col min-w-0 h-[100dvh]">
      <DoctorTopNav />
-     <main className="flex-1 flex flex-col p-6 pb-24 md:pb-6 overflow-y-auto">
+     <main className="flex-1 flex flex-col p-3.5 sm:p-5 md:p-6 pb-24 md:pb-6 overflow-y-auto overflow-x-hidden">
       <ErrorBoundary>{children}</ErrorBoundary>
      </main>
     </div>
+    <DoctorMobileNav />
    </div>
   )
 }

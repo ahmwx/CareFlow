@@ -318,7 +318,7 @@ export default function LandingPage() {
     <div className="flex w-[200vw] animate-[marquee_40s_linear_infinite] hover:[animation-play-state:paused] gap-8 px-4">
      {/* Double the array for seamless infinite scroll */}
      {[...testimonials, ...testimonials].map((test, i) => (
-      <div key={i} className="w-[400px] shrink-0 bg-card/80 dark:bg-gradient-to-b dark:from-slate-900/90 dark:to-slate-800/90 backdrop-blur-xl border border-slate-200/60 dark:border-slate-800/60 p-8 rounded-3xl shadow-sm hover:shadow-xl dark:hover:shadow-sky-900/20 hover:-translate-y-2 transition-all duration-300">
+      <div key={i} className="w-[84vw] max-w-[400px] shrink-0 bg-card/80 dark:bg-gradient-to-b dark:from-slate-900/90 dark:to-slate-800/90 backdrop-blur-xl border border-slate-200/60 dark:border-slate-800/60 p-6 sm:p-8 rounded-3xl shadow-sm hover:shadow-xl dark:hover:shadow-sky-900/20 hover:-translate-y-2 transition-all duration-300">
        <div className="text-4xl text-sky-200 dark:text-sky-800/50 font-serif mb-4">"</div>
        <p className="text-slate-700 dark:text-slate-200 text-lg leading-relaxed mb-8 italic">"{test.quote}"</p>
        <div className="flex items-center gap-4">

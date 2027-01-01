@@ -59,11 +59,11 @@ export default function PatientLayout({ children }: { children: React.ReactNode 
  if (!token || user?.role === "doctor" || user?.role === "provider") return null
 
  return (
-  <div className="flex h-screen overflow-hidden bg-background">
+  <div className="flex h-[100dvh] overflow-hidden bg-background">
    <PatientSidebar />
-   <div className="flex-1 flex flex-col min-w-0 h-screen">
+   <div className="flex-1 flex flex-col min-w-0 h-[100dvh]">
     <TopNav />
-    <main className="flex-1 flex flex-col p-6 pb-24 md:pb-6 overflow-y-auto">
+    <main className="flex-1 flex flex-col p-3.5 sm:p-5 md:p-6 pb-24 md:pb-6 overflow-y-auto overflow-x-hidden">
      <ErrorBoundary>{children}</ErrorBoundary>
     </main>
    </div>

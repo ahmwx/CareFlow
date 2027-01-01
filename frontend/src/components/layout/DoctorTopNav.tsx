@@ -64,11 +64,11 @@ export function DoctorTopNav() {
  }
 
  return (
-  <header className="h-16 border-b border-slate-200 dark:border-slate-800 bg-card flex items-center justify-between px-6 sticky top-0 z-10 shadow-sm transition-colors duration-300">
-   <div className="flex items-center gap-6">
-    <div className="flex flex-col">
-     <h2 className="text-base font-semibold text-foreground leading-tight">{title}</h2>
-     <p className="text-xs text-slate-500 font-medium">{greeting}, {user?.name?.split(" ")[0] || "Dr."}</p>
+  <header className="h-16 border-b border-slate-200 dark:border-slate-800 bg-card flex items-center justify-between gap-2 px-3 sm:px-6 sticky top-0 z-10 shadow-sm transition-colors duration-300">
+   <div className="flex items-center gap-2 sm:gap-6 min-w-0">
+    <div className="flex flex-col min-w-0">
+     <h2 className="text-sm sm:text-base font-semibold text-foreground leading-tight truncate">{title}</h2>
+     <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">{greeting}, {user?.name?.split(" ")[0] || "Dr."}</p>
     </div>
 
     {isDetailPage && (
@@ -76,15 +76,16 @@ export function DoctorTopNav() {
       variant="ghost"
       size="sm"
       onClick={() => router.push("/doctor/dashboard")}
-      className="text-slate-600 dark:text-slate-400 hover:text-foreground flex items-center gap-1.5"
+      className="text-slate-600 dark:text-slate-400 hover:text-foreground flex items-center gap-1 shrink-0 px-2 sm:px-3"
+      aria-label="Back to Dashboard"
      >
       <ChevronLeft className="h-4 w-4" />
-      <span>Back to Dashboard</span>
+      <span className="hidden sm:inline">Back to Dashboard</span>
      </Button>
     )}
    </div>
 
-   <div className="flex items-center gap-4">
+   <div className="flex items-center gap-1.5 sm:gap-4 shrink-0">
     <div className="text-right hidden sm:block">
      <p className="text-sm font-semibold text-foreground">{user?.name}</p>
      <p className="text-xs text-slate-500 dark:text-slate-400 capitalize">{user?.role}</p>
@@ -105,7 +106,7 @@ export function DoctorTopNav() {
        )}
       </AnimatePresence>
      </PopoverTrigger>
-     <PopoverContent className="w-[380px] p-0 mr-6 mt-2 shadow-2xl border-border/40 dark:border-[#27272a] backdrop-blur-3xl bg-white/95 dark:bg-black/95 rounded-2xl overflow-hidden" align="end">
+     <PopoverContent className="w-[min(380px,calc(100vw-1.5rem))] p-0 sm:mr-6 mt-2 shadow-2xl border-border/40 dark:border-[#27272a] backdrop-blur-3xl bg-white/95 dark:bg-black/95 rounded-2xl overflow-hidden" align="end">
       <div className="p-4 border-b border-border/50 dark:border-[#27272a] flex items-center justify-between bg-slate-50/50 dark:bg-black/50">
        <div className="flex items-center gap-3">
         <h3 className="font-heading font-bold text-foreground text-lg tracking-tight">Notifications</h3>
@@ -209,7 +210,8 @@ export function DoctorTopNav() {
      variant="outline"
      size="sm"
      onClick={handleLogout}
-     className="flex items-center gap-2 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 text-slate-600 dark:text-slate-400 hover:text-foreground transition-colors ml-2"
+     className="flex items-center gap-2 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 text-slate-600 dark:text-slate-400 hover:text-foreground transition-colors ml-0 sm:ml-2 px-2 sm:px-3"
+     aria-label="Logout"
     >
      <LogOut className="h-4 w-4" />
      <span className="hidden sm:inline">Logout</span>

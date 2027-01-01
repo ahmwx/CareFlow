@@ -66,7 +66,7 @@ export default function CareTeamPage() {
         className="bg-white dark:bg-card border border-border rounded-3xl overflow-hidden shadow-sm"
       >
         <div className="h-32 bg-gradient-to-r from-indigo-500 via-sky-500 to-emerald-500"></div>
-        <div className="px-8 pb-8">
+        <div className="px-4 sm:px-8 pb-6 sm:pb-8">
           <div className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-6 -mt-12 sm:-mt-16 mb-6">
             <div className="flex flex-col sm:flex-row items-center sm:items-end gap-6">
               <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl bg-white dark:bg-slate-900 p-2 shadow-lg ring-1 ring-border">
