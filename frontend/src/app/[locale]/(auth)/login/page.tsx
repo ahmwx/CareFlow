@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { useRouter, Link } from "@/i18n/routing"
 import { Eye, EyeOff, Loader2, AlertCircle, Activity, HeartPulse, ChevronRight, ShieldCheck, RefreshCw } from "lucide-react"
-import { toast } from "sonner"
+import { notifyError, notifyServiceIssue, notifySuccess } from "@/lib/notifications"
 import api, { parseApiError } from "@/lib/api"
 import { warmupBackend } from "@/lib/warmup"
 import { useAuthStore } from "@/store/authStore"
@@ -49,21 +49,21 @@ export default function LoginPage() {
    const res = await api.post(API_ROUTES.AUTH.LOGIN, data)
    
    if (res.data.user.role === "doctor" || res.data.user.role === "provider") {
-    toast.error("Access Denied", {
-     description: "You are attempting to sign in to the Patient Portal with a Provider account. Please use the Provider login page.",
-     duration: 5000,
-     icon: <AlertCircle className="w-5 h-5 text-rose-500" />,
-    })
+    notifyError(
+     "Access Denied",
+     "This account is registered as a Provider. Please sign in through the Provider Portal.",
+     { id: "careflow-role-mismatch", duration: 5000 }
+    )
     setIsLoading(false)
     return
    }
 
    setAuth(res.data.user, res.data.access_token, res.data.refresh_token)
-   toast.success("Login Successful", {
-    description: `Welcome back, ${res.data.user.name.split(" ")[0]}! Securing your connection...`,
-    duration: 3000,
-    icon: <ShieldCheck className="w-5 h-5 text-emerald-500" />,
-   })
+   notifySuccess(
+    "Signed In",
+    `Welcome back, ${res.data.user.name.split(" ")[0]}. Loading your dashboard.`,
+    { duration: 3000 }
+   )
 
    // Load this user's saved notifications (preserves history across sessions)
    const store = (await import('@/store/notificationStore')).useNotificationStore.getState()
@@ -79,18 +79,12 @@ export default function LoginPage() {
    const parsed = parseApiError(err)
    setLoginError({ message: parsed.message, isServerWaking: parsed.isServerWaking })
 
-   if (parsed.isServerWaking) {
-    toast.error("Connection Timeout", {
-     description: "Secure connection took longer than expected. Please try again.",
-     duration: 6000,
-     icon: <AlertCircle className="w-5 h-5 text-amber-500" />,
-    })
-   } else {
-    toast.error("Authentication Failed", {
-     description: parsed.message,
-     duration: 5000,
-    })
-   }
+   notifyServiceIssue({
+    title: parsed.title,
+    message: parsed.message,
+    category: parsed.category,
+    retryable: parsed.retryable,
+   })
   } finally {
    setIsLoading(false)
   }

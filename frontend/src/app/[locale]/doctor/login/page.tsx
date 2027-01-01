@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { useRouter, Link } from "@/i18n/routing"
 import { Eye, EyeOff, Loader2, AlertCircle, ShieldCheck, ChevronRight, Activity, Stethoscope, RefreshCw } from "lucide-react"
-import { toast } from "sonner"
+import { notifyError, notifyServiceIssue, notifySuccess } from "@/lib/notifications"
 import api, { parseApiError } from "@/lib/api"
 import { warmupBackend } from "@/lib/warmup"
 import { useAuthStore } from "@/store/authStore"
@@ -57,19 +57,22 @@ export default function ProviderLogin() {
 
       // Verify role is provider or doctor
       if (user.role !== "provider" && user.role !== "doctor") {
-        const unauthMsg = "Unauthorized access. This portal is strictly for healthcare providers."
+        const unauthMsg = "This portal is restricted to registered healthcare providers."
         setError(unauthMsg)
-        toast.error("Access Denied", { description: unauthMsg })
+        notifyError("Access Denied", unauthMsg, {
+          id: "careflow-role-mismatch",
+          duration: 5000,
+        })
         setIsLoading(false)
         return
       }
 
       setAuth(user, access_token, response.data.refresh_token)
-      toast.success("Login Successful", {
-        description: `Welcome back, Dr. ${user.name.split(" ")[0]}! Securing clinical portal...`,
-        duration: 3000,
-        icon: <ShieldCheck className="w-5 h-5 text-indigo-500" />,
-      })
+      notifySuccess(
+        "Signed In",
+        `Welcome back, Dr. ${user.name.split(" ")[0]}. Loading the provider portal.`,
+        { duration: 3000 }
+      )
 
       // Load this doctor's saved notifications, then add login event
       const store = (await import('@/store/notificationStore')).useNotificationStore.getState()
@@ -87,18 +90,12 @@ export default function ProviderLogin() {
       setError(parsed.message)
       setLoginError({ message: parsed.message, isServerWaking: parsed.isServerWaking })
 
-      if (parsed.isServerWaking) {
-        toast.error("Connection Timeout", {
-          description: "Secure connection took longer than expected. Please try again.",
-          duration: 6000,
-          icon: <AlertCircle className="w-5 h-5 text-amber-500" />,
-        })
-      } else {
-        toast.error("Authentication Failed", {
-          description: parsed.message,
-          duration: 5000,
-        })
-      }
+      notifyServiceIssue({
+        title: parsed.title,
+        message: parsed.message,
+        category: parsed.category,
+        retryable: parsed.retryable,
+      })
     } finally {
       setIsLoading(false)
     }

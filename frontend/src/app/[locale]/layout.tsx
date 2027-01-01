@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import Script from "next/script"
 import { Outfit, Manrope, Plus_Jakarta_Sans, JetBrains_Mono, Noto_Sans_Devanagari, Noto_Nastaliq_Urdu, Noto_Sans_Telugu, Noto_Sans_Gujarati, Noto_Sans_Tamil, Noto_Sans_Bengali } from "next/font/google"
 import { Toaster } from "@/components/ui/sonner"
+import { ConnectionStatusMonitor } from "@/components/layout/ConnectionStatusMonitor"
 import { PageTransition } from "@/components/ui/page-transition"
 import { PageTitleSync } from "@/components/layout/PageTitleSync"
 import "../globals.css"
@@ -231,6 +232,7 @@ export default async function RootLayout({
        <PageTransition />
       </Suspense>
       {children}
+      <ConnectionStatusMonitor />
       <Toaster />
      </NextIntlClientProvider>
     </ThemeProvider>
