@@ -68,34 +68,100 @@ const notoSansBengali = Noto_Sans_Bengali({
  display: "swap",
 })
 
-export const metadata: Metadata = {
- title: {
-  default: "CareFlow AI",
-  template: "%s · CareFlow AI",
- },
- description:
-  "Upload lab reports, track medications, and navigate PM-JAY insurance schemes with the power of AI. Built for Indian patients.",
- keywords: ["healthcare", "lab reports", "medications", "PM-JAY", "India", "AI health"],
- authors: [{ name: "CareFlow AI" }],
- openGraph: {
-  title: "CareFlow AI — Healthcare Companion for Indian Patients",
+import { routing } from "@/i18n/routing"
+
+const BASE_URL = "https://careflowhealth.vercel.app"
+
+export async function generateMetadata({
+ params,
+}: {
+ params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+ const { locale } = await params
+ const languages = Object.fromEntries(
+  routing.locales.map((l) => [l, `/${l}`])
+ )
+
+ return {
+  metadataBase: new URL(BASE_URL),
+  title: {
+   default: "CareFlow AI",
+   template: "%s · CareFlow AI",
+  },
   description:
-   "Upload lab reports, get plain-language AI explanations, track medications, and navigate insurance — all in one place.",
-  type: "website",
-  locale: "en_IN",
-  siteName: "CareFlow AI",
- },
- twitter: {
-  card: "summary_large_image",
-  title: "CareFlow AI",
-  description: "Your intelligent healthcare companion for Indian patients.",
- },
- icons: {
-  icon: [
-   { url: '/favicon.svg', type: 'image/svg+xml' }
+   "AI-assisted health management platform for medical records, lab report analysis, medication tracking, and care coordination.",
+  keywords: [
+   "CareFlow AI",
+   "healthcare",
+   "health management",
+   "lab reports",
+   "medication tracking",
+   "PM-JAY",
+   "India",
+   "AI health",
   ],
-  apple: "/favicon.svg",
- },
+  authors: [{ name: "CareFlow Contributors" }],
+  alternates: {
+   canonical: `/${locale}`,
+   languages,
+  },
+  openGraph: {
+   title: "CareFlow AI — Health Management Platform",
+   description:
+    "Upload lab reports, review structured AI summaries, track medications, and coordinate care in one place.",
+   url: `/${locale}`,
+   type: "website",
+   locale,
+   siteName: "CareFlow AI",
+   images: [
+    {
+     url: "/og-image.png",
+     width: 1280,
+     height: 640,
+     alt: "CareFlow AI — Health Management Platform",
+    },
+   ],
+  },
+  twitter: {
+   card: "summary_large_image",
+   title: "CareFlow AI",
+   description:
+    "AI-assisted health management platform for medical records, report analysis, and care coordination.",
+   images: ["/og-image.png"],
+  },
+  icons: {
+   icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+   apple: "/favicon.svg",
+  },
+ }
+}
+
+const structuredData = {
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   name: "CareFlow AI",
+   url: BASE_URL,
+   logo: `${BASE_URL}/favicon.svg`,
+   sameAs: ["https://github.com/ahmwx/CareFlow"],
+  },
+  {
+   "@type": "SoftwareApplication",
+   name: "CareFlow AI",
+   applicationCategory: "HealthApplication",
+   operatingSystem: "Web",
+   url: BASE_URL,
+   description:
+    "AI-assisted health management platform for medical records, lab report analysis, medication tracking, and care coordination.",
+   inLanguage: routing.locales,
+   offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+   },
+  },
+ ],
 }
 
 import { ThemeProvider } from "@/components/theme-provider"
@@ -113,8 +179,12 @@ export default async function RootLayout({
  const messages = await getMessages()
 
  return (
-  <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
+  <html lang={locale} dir={locale === 'ur' ? 'rtl' : 'ltr'} suppressHydrationWarning data-scroll-behavior="smooth">
    <head>
+     <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+     />
      {/* Manual cookie logic removed to prevent overriding Google Translate widget state */}
     <style>{`
      iframe.skiptranslate { display: none !important; }

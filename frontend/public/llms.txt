@@ -1,0 +1,33 @@
+# CareFlow AI
+
+> AI-assisted health management platform for medical records, report analysis, medication tracking, and care coordination.
+
+## Overview
+CareFlow AI is an open-source (MIT-licensed) web application that connects patients and healthcare providers in a unified portal. It converts uploaded lab reports into plain-language summaries, maintains a chronological health timeline, tracks medication adherence, and offers a context-aware health assistant (CareBot) grounded in the user's medical records.
+
+## Key Capabilities
+- **Patient Portal**: Upload PDF or image lab reports, review AI-extracted summaries and flagged metrics, track daily medications and adherence, manage appointments, view insurance information, and query CareBot.
+- **Provider Portal**: Review and manage appointment requests, inspect patient histories, and prescribe medications synced directly to the patient dashboard.
+- **Medical Report Analyzer**: Vision OCR and LLM extraction pipeline for lab reports and medical documents.
+- **Unified Health Timeline**: Chronological view of appointments, lab reports, and medication histories.
+- **Notifications**: Web Push (VAPID) reminders for medication schedules and appointment updates.
+- **Multilingual Interface**: Supports English (`en`), Hindi (`hi`), Marathi (`mr`), Urdu (`ur`), Tamil (`ta`), Telugu (`te`), Bengali (`bn`), and Gujarati (`gu`).
+
+## Technology Stack
+- **Frontend**: Next.js 16, React 19, TypeScript, Tailwind CSS 4, Zustand, SWR, next-intl
+- **Backend**: FastAPI, Python 3.11+, SQLAlchemy 2, Alembic, Pydantic 2
+- **AI & Search**: Groq (LLM & Vision OCR), LangChain, FAISS vector store
+- **Database & Storage**: NeonDB (PostgreSQL), Cloudinary
+- **Deployment**: Vercel (Frontend), Render (Backend)
+
+## Security & Privacy
+- JWT authentication and Role-Based Access Control (RBAC) separate patient and provider data.
+- Private portal routes are disallowed from search engine indexing via `robots.txt`.
+- Report security issues via GitHub Security Advisories: https://github.com/ahmwx/CareFlow/security/advisories/new
+
+## Public Links
+- **Web App**: https://careflowhealth.vercel.app
+- **Source Code**: https://github.com/ahmwx/CareFlow
+- **License**: https://github.com/ahmwx/CareFlow/blob/main/LICENSE
+- **Contributing**: https://github.com/ahmwx/CareFlow/blob/main/CONTRIBUTING.md
+- **Sitemap**: https://careflowhealth.vercel.app/sitemap.xml
