@@ -153,26 +153,26 @@ export function BiomarkerTrends({ reports }: BiomarkerTrendsProps) {
   }
 
  return (
-  <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden mb-8">
-   <div className="p-6 border-b border-border bg-muted/20">
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-     <div className="flex items-center gap-3">
-      <div className="p-2 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-lg">
+  <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden mb-6 sm:mb-8">
+   <div className="p-4 sm:p-6 border-b border-border bg-muted/20">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 min-w-0">
+     <div className="flex items-center gap-3 min-w-0">
+      <div className="p-2 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-lg shrink-0">
        <Activity size={20} />
       </div>
-      <div>
-       <h2 className="text-xl font-heading font-semibold text-foreground">Health Trends</h2>
-       <p className="text-sm text-muted-foreground">Auto-plotted from your medical reports</p>
+      <div className="min-w-0">
+       <h2 className="text-lg sm:text-xl font-heading font-semibold text-foreground truncate">Health Trends</h2>
+       <p className="text-xs sm:text-sm text-muted-foreground truncate">Auto-plotted from your medical reports</p>
       </div>
      </div>
 
      {/* Biomarker Selector */}
-     <div className="flex overflow-x-auto pb-1 sm:pb-0 hide-scrollbar gap-2">
+     <div className="flex overflow-x-auto max-w-full min-w-0 pb-1 sm:pb-0 hide-scrollbar gap-1.5 sm:gap-2">
       {chartData.map(([label]) => (
        <button
         key={label}
         onClick={() => setSelectedBiomarker(label)}
-        className={`px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
+        className={`px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
          selectedBiomarker === label
           ? "bg-sky-500 text-white shadow-sm"
           : "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -185,28 +185,31 @@ export function BiomarkerTrends({ reports }: BiomarkerTrendsProps) {
     </div>
    </div>
 
-   <div className="p-6">
+   <div className="p-4 sm:p-6">
     {activeData.length > 0 && (
-     <div className="flex flex-col lg:flex-row gap-8 items-center">
+     <div className="flex flex-col lg:flex-row gap-4 sm:gap-8 items-stretch lg:items-center">
       
       {/* Chart Area */}
-      <div className="w-full lg:w-3/4 h-[300px]">
+      <div className="w-full lg:w-3/4 h-[220px] sm:h-[300px] min-w-0">
        <ResponsiveContainer width="100%" height="100%">
         {validData.length === 1 ? (
-         <BarChart data={activeData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+         <BarChart data={activeData} margin={{ top: 10, right: 8, left: 0, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="currentColor" className="text-border/40" />
           <XAxis 
            dataKey="date" 
            axisLine={false}
            tickLine={false}
-           tick={{ fontSize: 12 }}
+           interval="preserveStartEnd"
+           minTickGap={24}
+           tick={{ fontSize: 10 }}
            className="text-muted-foreground"
-           dy={10}
+           dy={8}
           />
           <YAxis 
+           width={38}
            axisLine={false}
            tickLine={false}
-           tick={{ fontSize: 12 }}
+           tick={{ fontSize: 10 }}
            className="text-muted-foreground"
           />
           <Tooltip 
@@ -224,7 +227,7 @@ export function BiomarkerTrends({ reports }: BiomarkerTrendsProps) {
           </Bar>
          </BarChart>
         ) : (
-         <AreaChart data={activeData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+         <AreaChart data={activeData} margin={{ top: 10, right: 8, left: 0, bottom: 0 }}>
           <defs>
            <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
             <stop offset="5%" stopColor="#0ea5e9" stopOpacity={0.3}/>
@@ -236,14 +239,17 @@ export function BiomarkerTrends({ reports }: BiomarkerTrendsProps) {
            dataKey="date" 
            axisLine={false}
            tickLine={false}
-           tick={{ fontSize: 12 }}
+           interval="preserveStartEnd"
+           minTickGap={24}
+           tick={{ fontSize: 10 }}
            className="text-muted-foreground"
-           dy={10}
+           dy={8}
           />
           <YAxis 
+           width={38}
            axisLine={false}
            tickLine={false}
-           tick={{ fontSize: 12 }}
+           tick={{ fontSize: 10 }}
            className="text-muted-foreground"
           />
           <Tooltip 
@@ -258,10 +264,10 @@ export function BiomarkerTrends({ reports }: BiomarkerTrendsProps) {
            type="monotone" 
            dataKey="value" 
            stroke="#0ea5e9" 
-           strokeWidth={3}
+           strokeWidth={2.5}
            fillOpacity={1} 
            fill="url(#colorValue)" 
-           activeDot={{ r: 6, fill: "#0ea5e9", stroke: "#0284c7", strokeWidth: 2 }}
+           activeDot={{ r: 5, fill: "#0ea5e9", stroke: "#0284c7", strokeWidth: 2 }}
           />
          </AreaChart>
         )}
@@ -269,11 +275,11 @@ export function BiomarkerTrends({ reports }: BiomarkerTrendsProps) {
       </div>
 
       {/* Stats Summary Panel */}
-      <div className="w-full lg:w-1/4 space-y-6 bg-muted/20 p-6 rounded-2xl border border-border/50 self-stretch flex flex-col justify-center">
+      <div className="w-full lg:w-1/4 space-y-3 sm:space-y-6 bg-muted/20 p-4 sm:p-6 rounded-2xl border border-border/50 self-stretch flex flex-col justify-center">
        <div>
-        <p className="text-sm font-medium text-muted-foreground mb-1">Latest {selectedBiomarker}</p>
-        <div className="flex items-baseline gap-2">
-         <span className="text-4xl font-bold text-foreground">
+        <p className="text-xs sm:text-sm font-medium text-muted-foreground mb-1">Latest {selectedBiomarker}</p>
+        <div className="flex items-baseline gap-2 flex-wrap">
+         <span className="text-2xl sm:text-4xl font-bold text-foreground">
           {validData[validData.length - 1].value}
          </span>
          <span className="text-sm font-medium text-muted-foreground">
