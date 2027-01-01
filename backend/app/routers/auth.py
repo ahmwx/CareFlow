@@ -32,26 +32,45 @@ def register(user_in: UserCreate, db: Session = Depends(get_db)):
     # Auto-assign Open Peeps avatar based on role, gender, and age
     avatar = user_in.avatar_id
     if not avatar:
-        gender = getattr(user_in, 'gender', None)
-        dob = getattr(user_in, 'date_of_birth', None)
-        if user_in.role == "doctor":
-            avatar = "doctor-female" if gender == "female" else "doctor-male"
+        raw_gender = (getattr(user_in, "gender", None) or "").strip().lower()
+        if raw_gender in ("female", "f", "woman", "girl"):
+            norm_gender = "female"
+        elif raw_gender in ("male", "m", "man", "boy"):
+            norm_gender = "male"
         else:
-            is_senior = False
+            norm_gender = None
+
+        role = (user_in.role or "").strip().lower()
+        dob = getattr(user_in, "date_of_birth", None)
+
+        if role in ("doctor", "provider"):
+            if norm_gender == "female":
+                avatar = "doctor-female"
+            elif norm_gender == "male":
+                avatar = "doctor-male"
+            else:
+                avatar = "neutral"
+        elif norm_gender is None:
+            avatar = "neutral"
+        else:
+            age = None
             if dob:
                 from datetime import date
                 today = date.today()
-                age = today.year - dob.year - ((today.month, today.day) < (dob.month, dob.day))
-                is_senior = age >= 60
+                computed = today.year - dob.year - ((today.month, today.day) < (dob.month, dob.day))
+                if 0 <= computed <= 130:
+                    age = computed
 
-            if is_senior:
-                avatar = "female-elder" if gender == "female" else "male-elder"
-            elif gender == "female":
-                avatar = "female-young"
-            elif gender == "male":
-                avatar = "male-young"
+            if age is not None:
+                if age >= 60:
+                    avatar = "female-elder" if norm_gender == "female" else "male-elder"
+                elif age < 30:
+                    avatar = "female-young" if norm_gender == "female" else "male-young"
+                else:
+                    avatar = "female-adult" if norm_gender == "female" else "male-adult"
             else:
-                avatar = "female-young" if (len(user_in.name) % 2 == 0) else "male-young"
+                # Gender only (no date of birth provided)
+                avatar = "female-adult" if norm_gender == "female" else "male-adult"
 
     new_user = User(
         email=user_in.email,

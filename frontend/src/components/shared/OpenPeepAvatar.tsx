@@ -50,8 +50,8 @@ export function OpenPeepAvatar({
 
   return (
     <div
-      className={`relative inline-flex items-center justify-center shrink-0 rounded-full overflow-hidden select-none ${sizeConfig.container} ${
-        showBorder ? "ring-2 ring-white/80 dark:ring-slate-800 shadow-sm" : ""
+      className={`relative inline-flex items-center justify-center shrink-0 rounded-full overflow-hidden select-none bg-neutral-100 dark:bg-zinc-900 ${sizeConfig.container} ${
+        showBorder ? "ring-1 ring-black/10 dark:ring-white/15 shadow-xs" : ""
       } ${className}`}
     >
       {!hasError ? (

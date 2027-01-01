@@ -20,56 +20,78 @@ export const HUMAN_AVATARS: HumanAvatar[] = [
 ];
 
 export function getAvatarById(id?: string | null): HumanAvatar {
-  if (!id) return HUMAN_AVATARS[0];
+  if (!id) return HUMAN_AVATARS.find((a) => a.id === "neutral") || HUMAN_AVATARS[0];
   const found = HUMAN_AVATARS.find((a) => a.id === id);
-  return found || HUMAN_AVATARS[0];
+  return found || HUMAN_AVATARS.find((a) => a.id === "neutral") || HUMAN_AVATARS[0];
 }
 
+function normalizeGender(gender?: string | null): "female" | "male" | null {
+  if (!gender) return null;
+  const g = gender.trim().toLowerCase();
+  if (g === "female" || g === "f" || g === "woman" || g === "girl") return "female";
+  if (g === "male" || g === "m" || g === "man" || g === "boy") return "male";
+  return null;
+}
+
+function resolveAge(dob?: string | null, age?: number | null): number | null {
+  if (typeof age === "number" && Number.isFinite(age) && age >= 0 && age <= 130) {
+    return age;
+  }
+  if (!dob) return null;
+  const birthDate = new Date(dob);
+  if (Number.isNaN(birthDate.getTime())) return null;
+
+  const today = new Date();
+  let computed = today.getFullYear() - birthDate.getFullYear();
+  const monthDiff = today.getMonth() - birthDate.getMonth();
+  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+    computed -= 1;
+  }
+  if (computed < 0 || computed > 130) return null;
+  return computed;
+}
+
+/**
+ * Assigns an appropriate default avatar based on role, gender, and age/date of birth.
+ * - Role doctor/provider: uses clinician avatar matching gender (neutral if unspecified).
+ * - Gender + Age: young (<30), adult (30-59), senior (60+).
+ * - Gender only: adult avatar matching gender.
+ * - Age only or unspecified/other: neutral avatar (never guesses gender from name).
+ */
 export function getDefaultAvatar(params: {
   role?: string;
   gender?: string | null;
   dob?: string | null;
+  age?: number | null;
   name?: string | null;
 }): string {
-  const { role, gender, dob, name } = params;
+  const { role, dob, age } = params;
+  const normalizedRole = role?.trim().toLowerCase();
+  const normalizedGender = normalizeGender(params.gender);
 
-  if (role === "doctor") {
-    if (gender === "female") return "doctor-female";
-    return "doctor-male";
+  if (normalizedRole === "doctor" || normalizedRole === "provider") {
+    if (normalizedGender === "female") return "doctor-female";
+    if (normalizedGender === "male") return "doctor-male";
+    return "neutral";
   }
 
-  // Calculate age if date_of_birth is present
-  let isSenior = false;
-  if (dob) {
-    try {
-      const birthDate = new Date(dob);
-      const ageDiff = Date.now() - birthDate.getTime();
-      const ageDate = new Date(ageDiff);
-      const age = Math.abs(ageDate.getUTCFullYear() - 1970);
-      if (age >= 60) isSenior = true;
-    } catch {
-      // fallback
+  const resolvedAge = resolveAge(dob, age);
+
+  if (!normalizedGender) {
+    return "neutral";
+  }
+
+  // Gender + Age
+  if (resolvedAge !== null) {
+    if (resolvedAge >= 60) {
+      return normalizedGender === "female" ? "female-elder" : "male-elder";
     }
+    if (resolvedAge < 30) {
+      return normalizedGender === "female" ? "female-young" : "male-young";
+    }
+    return normalizedGender === "female" ? "female-adult" : "male-adult";
   }
 
-  if (isSenior) {
-    if (gender === "female") return "female-elder";
-    return "male-elder";
-  }
-
-  if (gender === "female") {
-    return "female-young";
-  }
-  if (gender === "male") {
-    return "male-young";
-  }
-
-  // Fallback: deterministic selection by name
-  if (name) {
-    const code = name.charCodeAt(0) + (name.length > 1 ? name.charCodeAt(1) : 0);
-    const options = ["female-young", "male-young", "female-adult", "male-adult", "neutral"];
-    return options[code % options.length];
-  }
-
-  return "female-young";
+  // Gender only
+  return normalizedGender === "female" ? "female-adult" : "male-adult";
 }
