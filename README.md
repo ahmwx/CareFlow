@@ -5,8 +5,8 @@
 <h1 align="center">CareFlow</h1>
 
 <p align="center">
-  <strong>Your Intelligent, Real-Time AI Health Companion</strong><br>
-  <em>Built to revolutionize personal health management through AI-driven insights.</em>
+  <strong>AI-Assisted Health Management Platform</strong><br>
+  <em>Centralized medical records, report analysis, medication tracking, and provider coordination.</em>
 </p>
 
 <p align="center">
@@ -26,34 +26,34 @@
 
 ---
 
-## The Vision
+## Overview
 
-**CareFlow** is a modern, privacy-focused health management platform designed for the future. Built from the ground up for our hackathon presentation, CareFlow centralizes your medical timeline, analyzes complex medical reports using AI OCR, tracks medication adherence in real-time, and provides an active AI companion (CareBot) to answer your health queries based *strictly* on your actual medical history.
+**CareFlow** is a privacy-focused health management platform that centralizes medical timelines, extracts structured data from uploaded medical reports using OCR and LLMs, tracks medication adherence, and provides a context-aware assistant (CareBot) grounded in the user's medical history.
 
-### The Problem
-Modern healthcare data is heavily fragmented. Patients struggle to understand complex medical terminology in their lab reports, frequently miss critical medication doses, and lack a centralized timeline of their own health history. This leads to anxiety, poor adherence, and a disconnect between doctor visits.
+### Problem
+Healthcare records are frequently fragmented across providers and documents. Patients often have difficulty interpreting lab reports, maintaining consistent medication schedules, and keeping a single chronological view of their medical history.
 
-### The CareFlow Solution
-CareFlow bridges the gap between clinical data and patient comprehension. By leveraging Large Language Models (LLMs) and advanced OCR, we translate raw medical data into actionable, easy-to-understand insights—all accessible via an interactive, gamified dashboard connecting patients directly to their healthcare providers in real-time.
-
----
-
-## Key Innovations & Features
-
-- **Dual-Sided Real-Time Portal:** 
-  - **Patients:** Can request appointments, view assigned medications with adherence charting, and interact with their AI CareBot.
-  - **Doctors:** Can approve/decline appointments instantly, view detailed patient profiles, and dynamically prescribe medications that instantly sync to the patient's dashboard.
-- **Interactive AI CareBot:** A vectorized, physics-based companion that lives natively on your dashboard. It doesn't just chat; it holds context of your entire medical timeline, providing instant, personalized health insights.
-- **Smart Report Analyzer:** Upload PDFs or images of blood tests or medical reports. The built-in Vision OCR (powered by Groq) and LLM pipeline automatically extracts key metrics, flags abnormal values, and suggests critical follow-up questions for your next doctor's appointment.
-- **Unified Health Timeline:** A chronologically generated, highly interactive visualization of your past appointments, uploaded reports, and medication histories. Never lose track of a diagnosis again.
-- **Web Push Notifications:** Real-time VAPID-based push notifications ensure patients never miss a medication dose and doctors are instantly alerted of new appointment requests.
-- **Zero-Trust Security Layer:** Health data requires the utmost privacy. We built a fully fledged JWT authentication and Role-Based Access Control (RBAC) system to protect highly sensitive records.
+### Solution
+CareFlow combines automated document analysis with a unified patient and provider portal. Raw medical reports are converted into structured, readable summaries, while appointments, prescriptions, and adherence records stay synchronized in one place.
 
 ---
 
-## Technical Architecture
+## Features
 
-CareFlow uses a decoupled, highly scalable microservice architecture. It combines a lightning-fast Edge-rendered frontend with a heavy-lifting Python AI backend.
+- **Patient & Provider Portals:**
+  - **Patients:** Request appointments, track prescribed medications and adherence, review reports, and query CareBot.
+  - **Doctors:** Review and manage appointment requests, inspect patient histories, and prescribe medications synced directly to the patient portal.
+- **CareBot Assistant:** Context-aware chat backed by a FAISS vector store of the patient's medical records and timeline.
+- **Medical Report Analyzer:** Upload PDF or image lab reports for Vision OCR extraction (via Groq), metric flagging, and suggested follow-up questions.
+- **Health Timeline:** Chronological view of appointments, uploaded reports, and medication history.
+- **Web Push Notifications:** VAPID-based push alerts for medication reminders and appointment updates.
+- **Authentication & Access Control:** JWT authentication with Role-Based Access Control (RBAC) for patient and provider data isolation.
+
+---
+
+## Architecture
+
+CareFlow uses a decoupled frontend and backend architecture combining a Next.js web application with a FastAPI service for clinical workflows and AI processing.
 
 ```mermaid
 graph TD
@@ -126,16 +126,16 @@ To run CareFlow locally, configure environment variables for both services using
 - Copy `frontend/.env.example` to `frontend/.env.local`
 
 ```env
-# Database Configuration (We recommend NeonDB for serverless Postgres)
+# Database Configuration (NeonDB recommended for serverless Postgres)
 DATABASE_URL=postgresql://[user]:[password]@[neon_hostname]/[dbname]?sslmode=require
 
 # Security
-SECRET_KEY=your_super_secret_jwt_key_here
+SECRET_KEY=replace_with_a_strong_random_secret
 
 # AI & LLM (Groq)
-GROQ_API_KEY=your_groq_api_key_here
+GROQ_API_KEY=your_groq_api_key
 
-# Cloudinary (For Medical Report PDF/Image Uploads)
+# Cloudinary (Medical Report PDF / Image Uploads)
 CLOUDINARY_CLOUD_NAME=your_cloud_name
 CLOUDINARY_API_KEY=your_api_key
 CLOUDINARY_API_SECRET=your_api_secret
@@ -147,9 +147,9 @@ VAPID_SUBJECT=mailto:admin@yourdomain.com
 
 ---
 
-## Getting Started (Local Development)
+## Local Development
 
-Want to run CareFlow locally? Follow these steps to get the microservices up and running.
+Follow the steps below to run the backend and frontend services locally.
 
 ### Prerequisites
 - Node.js >= 20.x
@@ -197,9 +197,7 @@ npm run dev
 
 ---
 
-## Meet the Team
-
-Built by passionate developers aiming to revolutionize digital health.
+## Contributors
 
 <table align="center" border="0" cellspacing="0" cellpadding="20">
   <tr border="0">
