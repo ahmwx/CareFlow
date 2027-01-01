@@ -35,7 +35,7 @@ Before opening a pull request, make sure local checks match CI:
 
 ## Commit Messages
 
-Use short, single-line Conventional Commits (max 60 characters), for example:
+Use short, single-line Conventional Commits (max 45 characters, no comma-separated lists), for example:
 
 - `feat: add medication reminder filter`
 - `fix: handle expired jwt refresh`
