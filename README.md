@@ -10,42 +10,43 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/AshrafGalaxy/CareFlow/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat&logo=opensourceinitiative&logoColor=white" alt="License"></a>
+  <a href="https://github.com/AshrafGalaxy/CareFlow/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat&logo=opensourceinitiative&logoColor=white" alt="MIT License"></a>
   <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-000000?style=flat&logo=nextdotjs&logoColor=white" alt="Next.js"></a>
   <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white" alt="FastAPI"></a>
   <a href="https://neon.tech/"><img src="https://img.shields.io/badge/NeonDB-00E599?style=flat&logo=neon&logoColor=white" alt="NeonDB"></a>
-  <a href="https://groq.com/"><img src="https://img.shields.io/badge/Groq_AI-F55036?style=flat&logo=groq&logoColor=white" alt="Groq AI"></a>
+  <a href="https://groq.com/"><img src="https://img.shields.io/badge/Groq-F55036?style=flat&logo=groq&logoColor=white" alt="Groq"></a>
   <a href="https://cloudinary.com/"><img src="https://img.shields.io/badge/Cloudinary-3448C5?style=flat&logo=cloudinary&logoColor=white" alt="Cloudinary"></a>
+  <a href="https://vercel.com/"><img src="https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white" alt="Vercel"></a>
 </p>
 
 ---
 
-## 🚀 The Vision
+## The Vision
 
 **CareFlow** is a modern, privacy-focused health management platform designed for the future. Built from the ground up for our hackathon presentation, CareFlow centralizes your medical timeline, analyzes complex medical reports using AI OCR, tracks medication adherence in real-time, and provides an active AI companion (CareBot) to answer your health queries based *strictly* on your actual medical history.
 
-### 🔴 The Problem
+### The Problem
 Modern healthcare data is heavily fragmented. Patients struggle to understand complex medical terminology in their lab reports, frequently miss critical medication doses, and lack a centralized timeline of their own health history. This leads to anxiety, poor adherence, and a disconnect between doctor visits.
 
-### 🟢 The CareFlow Solution
+### The CareFlow Solution
 CareFlow bridges the gap between clinical data and patient comprehension. By leveraging Large Language Models (LLMs) and advanced OCR, we translate raw medical data into actionable, easy-to-understand insights—all accessible via an interactive, gamified dashboard connecting patients directly to their healthcare providers in real-time.
 
 ---
 
-## ✨ Key Innovations & Features
+## Key Innovations & Features
 
 - **Dual-Sided Real-Time Portal:** 
-  - 🧑‍💼 **Patients:** Can request appointments, view assigned medications with adherence charting, and interact with their AI CareBot.
-  - 👨‍⚕️ **Doctors:** Can approve/decline appointments instantly, view detailed patient profiles, and dynamically prescribe medications that instantly sync to the patient's dashboard.
-- 🤖 **Interactive AI CareBot:** A vectorized, physics-based companion that lives natively on your dashboard. It doesn't just chat; it holds context of your entire medical timeline, providing instant, personalized health insights.
-- 📄 **Smart Report Analyzer:** Upload PDFs or images of blood tests or medical reports. The built-in Vision OCR (powered by Groq) and LLM pipeline automatically extracts key metrics, flags abnormal values, and suggests critical follow-up questions for your next doctor's appointment.
-- ⏱️ **Unified Health Timeline:** A chronologically generated, highly interactive visualization of your past appointments, uploaded reports, and medication histories. Never lose track of a diagnosis again.
-- 🔔 **Web Push Notifications:** Real-time VAPID-based push notifications ensure patients never miss a medication dose and doctors are instantly alerted of new appointment requests.
-- 🔒 **Zero-Trust Security Layer:** Health data requires the utmost privacy. We built a fully fledged JWT authentication and Role-Based Access Control (RBAC) system to protect highly sensitive records.
+  - **Patients:** Can request appointments, view assigned medications with adherence charting, and interact with their AI CareBot.
+  - **Doctors:** Can approve/decline appointments instantly, view detailed patient profiles, and dynamically prescribe medications that instantly sync to the patient's dashboard.
+- **Interactive AI CareBot:** A vectorized, physics-based companion that lives natively on your dashboard. It doesn't just chat; it holds context of your entire medical timeline, providing instant, personalized health insights.
+- **Smart Report Analyzer:** Upload PDFs or images of blood tests or medical reports. The built-in Vision OCR (powered by Groq) and LLM pipeline automatically extracts key metrics, flags abnormal values, and suggests critical follow-up questions for your next doctor's appointment.
+- **Unified Health Timeline:** A chronologically generated, highly interactive visualization of your past appointments, uploaded reports, and medication histories. Never lose track of a diagnosis again.
+- **Web Push Notifications:** Real-time VAPID-based push notifications ensure patients never miss a medication dose and doctors are instantly alerted of new appointment requests.
+- **Zero-Trust Security Layer:** Health data requires the utmost privacy. We built a fully fledged JWT authentication and Role-Based Access Control (RBAC) system to protect highly sensitive records.
 
 ---
 
-## 🏗️ Technical Architecture
+## Technical Architecture
 
 CareFlow uses a decoupled, highly scalable microservice architecture. It combines a lightning-fast Edge-rendered frontend with a heavy-lifting Python AI backend.
 
@@ -55,7 +56,7 @@ graph TD
         direction TB
         PatientUI["Patient Portal<br/>(Dashboard, Insurance, Timeline)"]
         ProviderUI["Provider Portal<br/>(Patient List, Adherence Analytics)"]
-        State["Zustand + React Query"]
+        State["Zustand + SWR"]
         PatientUI -.-> State
         ProviderUI -.-> State
     end
@@ -98,20 +99,21 @@ graph TD
 
 ---
 
-## 💻 Tech Stack
+## Tech Stack
 
 | Category | Technologies Used |
 | :--- | :--- |
-| **Frontend UI/UX** | Next.js 14, React, Tailwind CSS, Shadcn UI, Framer Motion |
-| **State Management**| Zustand, React Query |
+| **Frontend UI/UX** | Next.js 16, React 19, Tailwind CSS, Shadcn UI, Framer Motion |
+| **State Management** | Zustand, SWR |
 | **Backend API** | Python 3.12, FastAPI, Pydantic |
 | **AI & NLP** | Groq (Llama 3 / Qwen Vision), LangChain, FAISS Vector Store |
 | **Database & ORM** | NeonDB (PostgreSQL), SQLAlchemy, Alembic Migrations |
 | **Cloud Services** | Cloudinary (File Storage), Web Push (VAPID) |
+| **Deployment** | Vercel (Frontend), Render (Backend) |
 
 ---
 
-## ⚙️ Environment Variables Setup
+## Environment Variables Setup
 
 To run CareFlow locally, you must configure the environment variables for the backend. Create a `.env` file inside the `backend/` directory with the following keys:
 
@@ -137,7 +139,7 @@ VAPID_SUBJECT=mailto:admin@yourdomain.com
 
 ---
 
-## 🛠️ Getting Started (Local Development)
+## Getting Started (Local Development)
 
 Want to run CareFlow locally? Follow these steps to get the microservices up and running.
 
@@ -187,9 +189,9 @@ npm run dev
 
 ---
 
-## 👥 Meet the Team
+## Meet the Team
 
-Built with ❤️ by passionate developers aiming to revolutionize digital health.
+Built by passionate developers aiming to revolutionize digital health.
 
 <table align="center" border="0" cellspacing="0" cellpadding="20">
   <tr border="0">
@@ -226,6 +228,6 @@ Built with ❤️ by passionate developers aiming to revolutionize digital healt
 
 ---
 
-## 📄 License
+## License
 
 Distributed under the MIT License. See `LICENSE` for more information.
