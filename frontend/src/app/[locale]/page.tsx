@@ -1,6 +1,5 @@
-"use client"
-
 import { Link } from "@/i18n/routing"
+import { getTranslations } from "next-intl/server"
 import {
  ShieldCheck,
  Zap,
@@ -11,14 +10,9 @@ import {
  Upload,
  Cpu,
  Lightbulb,
- FileText,
- MessageSquare,
- Shield,
- CalendarDays,
- Stethoscope,
  Lock,
  UserCheck,
- FileKey
+ FileKey,
 } from "lucide-react"
 
 import { IN } from "country-flag-icons/react/3x2"
@@ -27,21 +21,16 @@ import { LandingFooter } from "@/components/layout/LandingFooter"
 import { LandingBackground } from "@/components/layout/LandingBackground"
 import { HeroDoodles } from "@/components/layout/HeroDoodles"
 import { UseCasesSection } from "@/components/layout/UseCasesSection"
-import { TiltFeatureCard } from "@/components/ui/TiltFeatureCard"
+import { BackendWarmup } from "@/components/layout/BackendWarmup"
+import { LandingFeaturesGrid } from "@/components/layout/LandingFeaturesGrid"
+import {
+ LazyEcgLineAnimation,
+ LazyShowstopperFeature,
+} from "@/components/layout/LandingLazySections"
 import { FAQAccordion } from "@/components/ui/FAQAccordion"
-import { EcgLineAnimation } from "@/components/ui/EcgLineAnimation"
-import { ShowstopperFeature } from "@/components/ui/ShowstopperFeature"
-import { useEffect } from "react"
-import Image from "next/image"
-import { useTranslations } from "next-intl"
-import { warmupBackend } from "@/lib/warmup"
 
-export default function LandingPage() {
- const t = useTranslations("Landing")
-
- useEffect(() => {
-  warmupBackend()
- }, [])
+export default async function LandingPage() {
+ const t = await getTranslations("Landing")
 
  const trustBadges = [
   { icon: ShieldCheck, label: "HIPAA-compliant" },
@@ -50,63 +39,35 @@ export default function LandingPage() {
  ]
 
  const painPoints = [
-  {
-   icon: FlaskConical,
-   title: t("gap1Title"),
-   desc: t("gap1Desc"),
-  },
-  {
-   icon: Pill,
-   title: t("gap2Title"),
-   desc: t("gap2Desc"),
-  },
-  {
-   icon: ClipboardList,
-   title: t("gap3Title"),
-   desc: t("gap3Desc"),
-  },
+  { icon: FlaskConical, title: t("gap1Title"), desc: t("gap1Desc") },
+  { icon: Pill, title: t("gap2Title"), desc: t("gap2Desc") },
+  { icon: ClipboardList, title: t("gap3Title"), desc: t("gap3Desc") },
  ]
 
  const steps = [
-  {
-   step: "01",
-   icon: Upload,
-   title: t("step1Title"),
-   desc: t("step1Desc"),
-  },
-  {
-   step: "02",
-   icon: Cpu,
-   title: t("step2Title"),
-   desc: t("step2Desc"),
-  },
-  {
-   step: "03",
-   icon: Lightbulb,
-   title: t("step3Title"),
-   desc: t("step3Desc"),
-  },
+  { step: "01", icon: Upload, title: t("step1Title"), desc: t("step1Desc") },
+  { step: "02", icon: Cpu, title: t("step2Title"), desc: t("step2Desc") },
+  { step: "03", icon: Lightbulb, title: t("step3Title"), desc: t("step3Desc") },
  ]
 
  const features = [
-  { icon: FileText, title: t("feature1Title"), desc: t("feature1Desc") },
-  { icon: MessageSquare, title: t("feature2Title"), desc: t("feature2Desc") },
-  { icon: Pill, title: t("feature3Title"), desc: t("feature3Desc") },
-  { icon: Shield, title: t("feature4Title"), desc: t("feature4Desc") },
-  { icon: CalendarDays, title: t("feature5Title"), desc: t("feature5Desc") },
-  { icon: Stethoscope, title: t("feature6Title"), desc: t("feature6Desc") },
+  { title: t("feature1Title"), desc: t("feature1Desc") },
+  { title: t("feature2Title"), desc: t("feature2Desc") },
+  { title: t("feature3Title"), desc: t("feature3Desc") },
+  { title: t("feature4Title"), desc: t("feature4Desc") },
+  { title: t("feature5Title"), desc: t("feature5Desc") },
+  { title: t("feature6Title"), desc: t("feature6Desc") },
  ]
 
  return (
   <div className="min-h-screen w-full max-w-full font-sans relative overflow-x-clip">
+   <BackendWarmup />
    <LandingBackground />
    <LandingNavbar />
 
    {/* ── Hero ── */}
    <section className="relative min-h-[min(100svh,840px)] flex flex-col justify-center pt-24 pb-10 lg:pt-28 lg:pb-12 overflow-hidden">
     <HeroDoodles />
-    {/* Subtle Ambient Dark Mode Glow */}
-    <div className="hidden dark:block absolute top-1/4 left-1/2 -translate-x-1/2 w-[720px] h-[520px] bg-sky-500/[0.06] rounded-full blur-[120px] pointer-events-none -z-10" />
     <div className="max-w-6xl mx-auto px-6 text-center relative z-10">
      <div className="inline-flex items-center gap-2 bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800/70 text-sky-700 dark:text-sky-300 text-xs font-semibold px-4 py-1.5 rounded-full mb-8 animate-fade-in-up transition-colors duration-300">
       <IN title="India" className="h-3.5 w-5 rounded-[2px] ring-1 ring-black/10 dark:ring-white/15 shrink-0" />
@@ -186,8 +147,8 @@ export default function LandingPage() {
     </div>
    </section>
 
-   {/* ── Showstopper AI Feature ── */}
-   <ShowstopperFeature />
+   {/* ── Showstopper AI Feature (lazy chunk) ── */}
+   <LazyShowstopperFeature />
 
    {/* ── How It Works ── */}
    <section id="how-it-works" className="py-32 relative overflow-hidden">
@@ -196,24 +157,18 @@ export default function LandingPage() {
       <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6">{t("sectionStepsTitle")}</h2>
       <p className="text-muted-foreground text-xl max-w-2xl mx-auto">{t("sectionStepsSubtitle")}</p>
      </div>
-     
+
      <div className="relative">
-      {/* Straight dashed baseline */}
       <div className="hidden md:block absolute top-[64px] left-[15%] right-[15%] border-t-2 border-dashed border-border opacity-50 z-0" />
-      
-      {/* Traveling glowing EKG spike */}
       <div className="hidden md:block absolute top-[28px] left-[15%] right-[15%] h-[72px] z-10">
-       <EcgLineAnimation color="#0ea5e9" speed={3} lineWidth={3} />
+       <LazyEcgLineAnimation color="#0ea5e9" speed={3} lineWidth={3} />
       </div>
 
       <div className="grid md:grid-cols-3 gap-16 md:gap-12 relative z-20">
-       {steps.map((item, i) => (
+       {steps.map((item) => (
         <div key={item.title} className="text-center relative group">
          <div className="relative inline-block mb-8 z-10 px-4">
-          {/* Organic Glow instead of white square */}
-          <div className="absolute inset-0 bg-sky-200/50 dark:bg-sky-900/40 rounded-full blur-2xl group-hover:bg-sky-300/60 dark:group-hover:bg-sky-800/50 transition-colors duration-500" />
-          
-          <div className="relative h-32 w-32 rounded-full bg-card/60 backdrop-blur-md border border-sky-100 dark:border-sky-800/50 flex items-center justify-center mx-auto shadow-sm dark:shadow-[inset_0_0_20px_rgba(14,165,233,0.1)] group-hover:shadow-sky-200 dark:group-hover:shadow-sky-900/40 group-hover:-translate-y-2 transition-all duration-500">
+          <div className="relative h-32 w-32 rounded-full bg-card/80 backdrop-blur-sm border border-sky-100 dark:border-sky-800/50 flex items-center justify-center mx-auto shadow-sm group-hover:-translate-y-1.5 transition-transform duration-300">
            <item.icon className="h-12 w-12 text-sky-500" />
           </div>
           <div className="absolute top-0 right-2 h-10 w-10 rounded-full bg-slate-900 dark:bg-foreground text-white dark:text-background font-bold flex items-center justify-center shadow-lg group-hover:bg-sky-500 transition-colors duration-300 z-20">
@@ -240,12 +195,8 @@ export default function LandingPage() {
        {t("sectionFeaturesSubtitle")}
       </p>
      </div>
-     
-     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {features.map((item) => (
-       <TiltFeatureCard key={item.title} {...item} />
-      ))}
-     </div>
+
+     <LandingFeaturesGrid items={features} />
     </div>
    </section>
 

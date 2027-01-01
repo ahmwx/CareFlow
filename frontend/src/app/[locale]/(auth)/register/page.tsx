@@ -420,14 +420,14 @@ function RegisterContent() {
          </div>
         </div>
 
-        <div className="flex items-start gap-2.5 pt-1">
+        <div className="flex items-center gap-2.5 pt-2 pb-0.5">
          <input
           type="checkbox"
           id="terms"
-          className="mt-0.5 h-4 w-4 rounded border-slate-300 dark:border-zinc-700 text-sky-600 focus:ring-sky-500/30 cursor-pointer"
+          className="h-4 w-4 shrink-0 rounded border-slate-300 dark:border-zinc-700 accent-sky-600 text-sky-600 focus:ring-2 focus:ring-sky-500/30 cursor-pointer"
           {...register("terms", { required: "You must accept the terms" })}
          />
-         <label htmlFor="terms" className="text-xs text-slate-600 dark:text-zinc-400 cursor-pointer leading-tight">
+         <label htmlFor="terms" className="text-xs text-slate-600 dark:text-zinc-400 cursor-pointer leading-normal select-none">
           I agree to CareFlow&apos;s{" "}
           <Link href="/terms" target="_blank" rel="noreferrer" className="text-sky-600 dark:text-sky-400 font-semibold hover:underline">
            Terms of Service

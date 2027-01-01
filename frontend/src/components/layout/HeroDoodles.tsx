@@ -1,5 +1,3 @@
-"use client"
-
 /**
  * Pure floating isometric/technical healthcare illustrations flanking the hero.
  * No captions, no bounding boxes — crisp hairline strokes with subtle brand accents
