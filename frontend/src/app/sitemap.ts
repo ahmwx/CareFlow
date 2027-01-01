@@ -8,6 +8,12 @@ const PUBLIC_ROUTES = [
   { path: "/login", priority: 0.7, changeFrequency: "monthly" as const },
   { path: "/register", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/doctor/login", priority: 0.6, changeFrequency: "monthly" as const },
+  { path: "/privacy", priority: 0.4, changeFrequency: "yearly" as const },
+  { path: "/terms", priority: 0.4, changeFrequency: "yearly" as const },
+  { path: "/medical-disclaimer", priority: 0.5, changeFrequency: "yearly" as const },
+  { path: "/cookies", priority: 0.3, changeFrequency: "yearly" as const },
+  { path: "/accessibility", priority: 0.4, changeFrequency: "yearly" as const },
+  { path: "/sitemap", priority: 0.4, changeFrequency: "monthly" as const },
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
