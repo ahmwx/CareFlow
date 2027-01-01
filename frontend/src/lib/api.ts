@@ -256,7 +256,7 @@ export function parseApiError(err: unknown): ParsedApiError {
   }
 
   // 12. Internal server error (500+)
-  if (status >= 500) {
+  if (status !== undefined && status >= 500) {
     return {
       title: 'Server Error',
       message: 'An unexpected server error occurred. Please try again shortly.',
