@@ -107,7 +107,7 @@ export default function LandingPage() {
  ]
 
  return (
-  <div className="min-h-screen font-sans relative overflow-x-hidden">
+  <div className="min-h-screen w-full max-w-full font-sans relative overflow-x-clip">
    <LandingBackground />
    <LandingNavbar />
 

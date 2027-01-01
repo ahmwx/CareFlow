@@ -33,7 +33,7 @@ export function LandingNavbar() {
 
  return (
   <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
-   <div className="mx-auto flex items-center justify-center gap-2 sm:gap-3 w-full max-w-[1360px]">
+   <div className="mx-auto flex items-center justify-center gap-1.5 sm:gap-3 w-full max-w-[1360px]">
     {/* Primary Navbar */}
     <motion.nav
      style={{
@@ -57,7 +57,7 @@ export function LandingNavbar() {
      />
 
      {/* Logo (left column) */}
-     <Link href="/" className="flex items-center gap-2 shrink-0 justify-self-start min-w-0">
+     <Link href="/" className="flex items-center gap-1.5 sm:gap-2 shrink-0 justify-self-start min-w-0">
       <motion.div style={{ width: logoSize, height: logoSize }} className="relative shrink-0">
        <Image
         src="/favicon.svg"
@@ -67,7 +67,7 @@ export function LandingNavbar() {
         priority
        />
       </motion.div>
-      <span className="font-brand text-lg sm:text-xl font-bold tracking-tight whitespace-nowrap text-foreground">
+      <span className="font-brand text-base sm:text-xl font-bold tracking-tight whitespace-nowrap text-foreground">
        CareFlow <span className="text-sky-500 dark:text-sky-400">AI</span>
       </span>
      </Link>
@@ -101,7 +101,7 @@ export function LandingNavbar() {
     </motion.nav>
 
     {/* Utility controls kept inline so they never overlap CTA buttons */}
-    <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2 shrink-0 z-10">
+    <div className="pointer-events-auto flex items-center gap-1 sm:gap-2 shrink-0 z-10">
      <ThemeToggle />
      <LanguageSwitcher />
     </div>
