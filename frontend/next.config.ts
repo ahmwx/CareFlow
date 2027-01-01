@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   experimental: {
+    agentUpgrade: 'security',
     optimizePackageImports: [
       '@base-ui/react',
       '@radix-ui/react-dropdown-menu',
