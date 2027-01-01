@@ -169,7 +169,7 @@ export default function LandingPage() {
    </section>
 
    {/* ── Pain Points ── */}
-   <section className="bg-neutral-50 dark:bg-zinc-950 border-y border-neutral-200/80 dark:border-zinc-900 py-24 relative overflow-hidden transition-colors duration-300">
+   <section className="bg-neutral-50/60 dark:bg-zinc-950/70 py-24 relative overflow-hidden transition-colors duration-300">
     <div className="max-w-6xl mx-auto px-6 relative z-10">
      <div className="text-center mb-16">
       <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
@@ -240,7 +240,7 @@ export default function LandingPage() {
    </section>
 
    {/* ── Bento Box Features ── */}
-   <section id="features" className="py-32 bg-neutral-50/70 dark:bg-zinc-950 border-y border-neutral-200/70 dark:border-zinc-900 transition-colors duration-300">
+   <section id="features" className="py-32 bg-neutral-50/50 dark:bg-zinc-950/60 transition-colors duration-300">
     <div className="max-w-6xl mx-auto px-6 relative z-10">
      <div className="text-center mb-20">
       <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6">
@@ -260,7 +260,7 @@ export default function LandingPage() {
    </section>
 
    {/* ── Security & Privacy ── */}
-   <section id="security" className="py-24 bg-white dark:bg-black border-b border-neutral-200/70 dark:border-zinc-900 relative overflow-hidden transition-colors duration-300">
+   <section id="security" className="py-24 bg-white dark:bg-black relative overflow-hidden transition-colors duration-300">
     <div className="max-w-6xl mx-auto px-6 relative z-10 flex flex-col md:flex-row items-center gap-12">
      <div className="md:w-1/2">
       <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6 tracking-tight">
@@ -348,7 +348,7 @@ export default function LandingPage() {
    </section>
 
    {/* ── FAQ ── */}
-   <section id="faq" className="py-28 bg-neutral-50 dark:bg-zinc-950 border-t border-neutral-200/70 dark:border-zinc-900 transition-colors duration-300">
+   <section id="faq" className="py-28 bg-neutral-50/60 dark:bg-zinc-950/70 transition-colors duration-300">
     <div className="max-w-6xl mx-auto px-6 relative z-10">
      <div className="text-center mb-14">
       <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4 tracking-tight">Frequently Asked Questions</h2>
@@ -359,24 +359,24 @@ export default function LandingPage() {
    </section>
 
    {/* ── Footer CTA ── */}
-   <section className="bg-neutral-950 dark:bg-black relative overflow-hidden py-24 border-t border-neutral-800 dark:border-zinc-900">
+   <section className="bg-white dark:bg-black relative overflow-hidden py-28 transition-colors duration-300">
     <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
-     <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 tracking-tight">
+     <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-5 tracking-tight">
       Take Control of Your Health Today
      </h2>
-     <p className="text-neutral-400 text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
+     <p className="text-neutral-600 dark:text-zinc-400 text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
       Centralize your lab reports, track daily medications, and keep your medical timeline organized in one place.
      </p>
      <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
       <Link
        href="/register"
-       className="w-full sm:w-auto bg-white text-neutral-950 font-semibold text-base px-8 py-3.5 rounded-full hover:bg-neutral-200 transition-colors"
+       className="w-full sm:w-auto bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 font-semibold text-base px-8 py-3.5 rounded-full hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors"
       >
        Create Free Account
       </Link>
       <Link
        href="/login"
-       className="w-full sm:w-auto bg-transparent border border-neutral-700 text-white font-semibold text-base px-8 py-3.5 rounded-full hover:border-neutral-500 hover:bg-white/5 transition-colors"
+       className="w-full sm:w-auto bg-transparent border border-neutral-300 dark:border-zinc-700 text-foreground font-semibold text-base px-8 py-3.5 rounded-full hover:bg-neutral-100 dark:hover:bg-zinc-900 transition-colors"
       >
        Sign In
       </Link>
