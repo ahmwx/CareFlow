@@ -1,7 +1,7 @@
 import { Link } from "@/i18n/routing"
-import { ChevronRight } from "lucide-react"
-import { LandingNavbar } from "@/components/layout/LandingNavbar"
-import { LandingFooter } from "@/components/layout/LandingFooter"
+import Image from "next/image"
+import { ArrowLeft, ChevronRight, Heart } from "lucide-react"
+import { IN } from "country-flag-icons/react/3x2"
 
 interface LegalPageShellProps {
   eyebrow: string
@@ -10,6 +10,15 @@ interface LegalPageShellProps {
   lastUpdated: string
   children: React.ReactNode
 }
+
+const legalLinks = [
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+  { label: "Disclaimer", href: "/medical-disclaimer" },
+  { label: "Cookies", href: "/cookies" },
+  { label: "Accessibility", href: "/accessibility" },
+  { label: "Sitemap", href: "/sitemap" },
+]
 
 export function LegalPageShell({
   eyebrow,
@@ -20,13 +29,37 @@ export function LegalPageShell({
 }: LegalPageShellProps) {
   return (
     <div className="min-h-screen bg-white dark:bg-black text-foreground flex flex-col font-sans transition-colors duration-300">
-      <LandingNavbar />
+      {/* Minimal lightweight header — no marketing navbar or framer-motion */}
+      <header className="border-b border-neutral-200 dark:border-zinc-900 bg-white dark:bg-black">
+        <div className="max-w-3xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+          <Link href="/" className="flex items-center gap-2 shrink-0">
+            <Image
+              src="/favicon.svg"
+              alt="CareFlow AI Logo"
+              width={26}
+              height={26}
+              className="h-6 w-6"
+            />
+            <span className="font-brand text-base font-bold tracking-tight text-foreground">
+              CareFlow <span className="text-sky-500 dark:text-sky-400">AI</span>
+            </span>
+          </Link>
 
-      <main className="flex-1 pt-28 pb-24 px-6">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-neutral-600 dark:text-zinc-400 hover:text-foreground transition-colors whitespace-nowrap"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Back to Home
+          </Link>
+        </div>
+      </header>
+
+      <main className="flex-1 pt-12 sm:pt-16 pb-20 px-6">
         <div className="max-w-3xl mx-auto">
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-xs text-neutral-500 dark:text-zinc-500 mb-8"
+            className="flex items-center gap-1.5 text-xs text-neutral-500 dark:text-zinc-500 mb-6"
           >
             <Link href="/" className="hover:text-foreground transition-colors">
               Home
@@ -35,7 +68,7 @@ export function LegalPageShell({
             <span className="text-foreground font-medium">{title}</span>
           </nav>
 
-          <header className="mb-12 pb-8 border-b border-neutral-200 dark:border-zinc-900">
+          <header className="mb-10 pb-8 border-b border-neutral-200 dark:border-zinc-900">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-600 dark:text-sky-400 mb-3">
               {eyebrow}
             </p>
@@ -56,7 +89,35 @@ export function LegalPageShell({
         </div>
       </main>
 
-      <LandingFooter />
+      {/* Compact single-row legal footer */}
+      <footer className="border-t border-neutral-200 dark:border-zinc-900 bg-neutral-50/70 dark:bg-black py-8 px-6">
+        <div className="max-w-3xl mx-auto flex flex-col gap-5">
+          <nav
+            aria-label="Legal navigation"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-neutral-600 dark:text-zinc-400"
+          >
+            {legalLinks.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="hover:text-foreground transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-neutral-500 dark:text-zinc-500">
+            <p>© 2026 CareFlow Contributors · MIT License</p>
+            <span className="inline-flex items-center gap-1.5">
+              <span>Built with</span>
+              <Heart className="h-3 w-3 text-rose-500 fill-rose-500 shrink-0" aria-label="love" />
+              <span>in India</span>
+              <IN title="India" className="h-3 w-4 rounded-[2px] ring-1 ring-black/10 dark:ring-white/15 shrink-0" />
+            </span>
+          </div>
+        </div>
+      </footer>
     </div>
   )
 }

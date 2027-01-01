@@ -45,10 +45,10 @@ export function LandingFooter() {
      <div>
       <h3 className="text-foreground font-semibold mb-5 text-sm uppercase tracking-wider">Platform</h3>
       <ul className="space-y-3.5">
-       <li><a href="#features" className="text-neutral-600 dark:text-zinc-400 hover:text-foreground text-sm transition-colors">Features</a></li>
-       <li><a href="#how-it-works" className="text-neutral-600 dark:text-zinc-400 hover:text-foreground text-sm transition-colors">How It Works</a></li>
-       <li><a href="#security" className="text-neutral-600 dark:text-zinc-400 hover:text-foreground text-sm transition-colors">Security &amp; Privacy</a></li>
-       <li><a href="#faq" className="text-neutral-600 dark:text-zinc-400 hover:text-foreground text-sm transition-colors">FAQ</a></li>
+       <li><Link href="/#features" className="text-neutral-600 dark:text-zinc-400 hover:text-foreground text-sm transition-colors">Features</Link></li>
+       <li><Link href="/#how-it-works" className="text-neutral-600 dark:text-zinc-400 hover:text-foreground text-sm transition-colors">How It Works</Link></li>
+       <li><Link href="/#security" className="text-neutral-600 dark:text-zinc-400 hover:text-foreground text-sm transition-colors">Security &amp; Privacy</Link></li>
+       <li><Link href="/#faq" className="text-neutral-600 dark:text-zinc-400 hover:text-foreground text-sm transition-colors">FAQ</Link></li>
       </ul>
      </div>
 
