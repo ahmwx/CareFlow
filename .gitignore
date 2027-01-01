@@ -20,10 +20,13 @@ faiss_indexes/
 backend/.env*
 !backend/.env.example
 
-# Markdown specs (keep only public README.md and .agents config)
+# Markdown specs (keep only public repo docs and .agents config)
 *.md
 !README.md
+!CONTRIBUTING.md
+!SECURITY.md
 !.agents/AGENTS.md
+!.github/**/*.md
 
 # Database and SQLite
 *.db

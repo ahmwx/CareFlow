@@ -10,8 +10,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/AshrafGalaxy/CareFlow/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat&logo=opensourceinitiative&logoColor=white" alt="MIT License"></a>
-  <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-000000?style=flat&logo=nextdotjs&logoColor=white" alt="Next.js"></a>
+  <a href="https://github.com/ahmwx/CareFlow/actions/workflows/ci-backend.yml"><img src="https://img.shields.io/github/actions/workflow/status/ahmwx/CareFlow/ci-backend.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=Backend%20CI" alt="Backend CI"></a>
+  <a href="https://github.com/ahmwx/CareFlow/actions/workflows/ci-frontend.yml"><img src="https://img.shields.io/github/actions/workflow/status/ahmwx/CareFlow/ci-frontend.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=Frontend%20CI" alt="Frontend CI"></a>
+  <a href="https://github.com/ahmwx/CareFlow/blob/main/LICENSE"><img src="https://img.shields.io/github/license/ahmwx/CareFlow?style=flat&logo=opensourceinitiative&logoColor=white&color=blue" alt="MIT License"></a>
+</p>
+
+<p align="center">
+  <a href="https://nextjs.org/"><img src="https://img.shields.io/github/package-json/dependency-version/ahmwx/CareFlow/next?filename=frontend%2Fpackage.json&style=flat&logo=nextdotjs&logoColor=white&label=Next.js&color=000000" alt="Next.js"></a>
   <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white" alt="FastAPI"></a>
   <a href="https://neon.tech/"><img src="https://img.shields.io/badge/NeonDB-00E599?style=flat&logo=neon&logoColor=white" alt="NeonDB"></a>
   <a href="https://groq.com/"><img src="https://img.shields.io/badge/Groq-F55036?style=flat&logo=groq&logoColor=white" alt="Groq"></a>
@@ -61,7 +66,7 @@ graph TD
         ProviderUI -.-> State
     end
 
-    subgraph Backend ["FastAPI (Python 3.12 Core)"]
+    subgraph Backend ["FastAPI (Python 3.11+ Core)"]
         direction TB
         Auth["JWT & RBAC Middleware"]
         API_Patient["Patient & Insurance Routers"]
@@ -103,19 +108,22 @@ graph TD
 
 | Category | Technologies Used |
 | :--- | :--- |
-| **Frontend UI/UX** | Next.js 16, React 19, Tailwind CSS, Shadcn UI, Framer Motion |
-| **State Management** | Zustand, SWR |
-| **Backend API** | Python 3.12, FastAPI, Pydantic |
-| **AI & NLP** | Groq (Llama 3 / Qwen Vision), LangChain, FAISS Vector Store |
-| **Database & ORM** | NeonDB (PostgreSQL), SQLAlchemy, Alembic Migrations |
-| **Cloud Services** | Cloudinary (File Storage), Web Push (VAPID) |
+| **Frontend UI/UX** | Next.js 16, React 19, TypeScript 5, Tailwind CSS 4, Shadcn UI 4, Framer Motion 12 |
+| **State & Data** | Zustand 5, SWR 2, Axios |
+| **Backend API** | Python 3.11+, FastAPI 0.111, Pydantic 2 |
+| **AI & NLP** | Groq (Llama 3 / Qwen Vision), LangChain 0.2, FAISS |
+| **Database & ORM** | NeonDB (PostgreSQL), SQLAlchemy 2, Alembic 1.13 |
+| **Cloud Services** | Cloudinary, Web Push (VAPID), APScheduler |
 | **Deployment** | Vercel (Frontend), Render (Backend) |
 
 ---
 
 ## Environment Variables Setup
 
-To run CareFlow locally, you must configure the environment variables for the backend. Create a `.env` file inside the `backend/` directory with the following keys:
+To run CareFlow locally, configure environment variables for both services using the provided templates:
+
+- Copy `backend/.env.example` to `backend/.env`
+- Copy `frontend/.env.example` to `frontend/.env.local`
 
 ```env
 # Database Configuration (We recommend NeonDB for serverless Postgres)
@@ -144,12 +152,12 @@ VAPID_SUBJECT=mailto:admin@yourdomain.com
 Want to run CareFlow locally? Follow these steps to get the microservices up and running.
 
 ### Prerequisites
-- Node.js >= 18.x
-- Python >= 3.10
+- Node.js >= 20.x
+- Python >= 3.11
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/AshrafGalaxy/CareFlow.git
+git clone https://github.com/ahmwx/CareFlow.git
 cd CareFlow
 ```
 
@@ -217,14 +225,21 @@ Built by passionate developers aiming to revolutionize digital health.
       <sub><b>Ronit</b></sub>
     </td>
     <td align="center" border="0">
-      <a href="https://github.com/AshrafGalaxy">
-        <img src="https://images.weserv.nl/?url=github.com/AshrafGalaxy.png&mask=circle" width="100" alt="Ashraf"/>
+      <a href="https://github.com/ahmwx">
+        <img src="https://images.weserv.nl/?url=github.com/ahmwx.png&mask=circle" width="100" alt="Ashraf"/>
       </a>
       <br />
       <sub><b>Ashraf</b></sub>
     </td>
   </tr>
 </table>
+
+---
+
+## Contributing & Security
+
+- See [CONTRIBUTING.md](CONTRIBUTING.md) for local workflow, testing, and commit guidelines.
+- See [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
 
 ---
 
