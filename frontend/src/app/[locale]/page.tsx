@@ -25,6 +25,7 @@ import { IN } from "country-flag-icons/react/3x2"
 import { LandingNavbar } from "@/components/layout/LandingNavbar"
 import { LandingFooter } from "@/components/layout/LandingFooter"
 import { LandingBackground } from "@/components/layout/LandingBackground"
+import { HeroDoodles } from "@/components/layout/HeroDoodles"
 import { TiltFeatureCard } from "@/components/ui/TiltFeatureCard"
 import { FAQAccordion } from "@/components/ui/FAQAccordion"
 import { EcgLineAnimation } from "@/components/ui/EcgLineAnimation"
@@ -112,9 +113,10 @@ export default function LandingPage() {
    <LandingNavbar />
 
    {/* ── Hero ── */}
-   <section className="relative pt-32 pb-24 lg:pt-48 lg:pb-32">
-    {/* Premium Ambient Dark Mode Glow */}
-    <div className="hidden dark:block absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-sky-900/20 rounded-full blur-[120px] pointer-events-none -z-10" />
+   <section className="relative pt-32 pb-24 lg:pt-48 lg:pb-32 overflow-hidden">
+    <HeroDoodles />
+    {/* Subtle Ambient Dark Mode Glow */}
+    <div className="hidden dark:block absolute top-1/4 left-1/2 -translate-x-1/2 w-[720px] h-[520px] bg-sky-500/[0.06] rounded-full blur-[120px] pointer-events-none -z-10" />
     <div className="max-w-6xl mx-auto px-6 text-center relative z-10">
      <div className="inline-flex items-center gap-2 bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800/70 text-sky-700 dark:text-sky-300 text-xs font-semibold px-4 py-1.5 rounded-full mb-8 animate-fade-in-up transition-colors duration-300">
       <IN title="India" className="h-3.5 w-5 rounded-[2px] ring-1 ring-black/10 dark:ring-white/15 shrink-0" />
@@ -167,29 +169,27 @@ export default function LandingPage() {
    </section>
 
    {/* ── Pain Points ── */}
-   <section className="bg-slate-900 dark:bg-black/80 py-24 relative overflow-hidden">
-    <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-500 to-transparent opacity-30" />
+   <section className="bg-neutral-50 dark:bg-zinc-950 border-y border-neutral-200/80 dark:border-zinc-900 py-24 relative overflow-hidden transition-colors duration-300">
     <div className="max-w-6xl mx-auto px-6 relative z-10">
      <div className="text-center mb-16">
-      <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+      <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
        {t("sectionGapsTitle")}
       </h2>
-      <p className="text-slate-400 text-lg">
+      <p className="text-neutral-600 dark:text-zinc-400 text-lg">
        {t("sectionGapsSubtitle")}
       </p>
      </div>
-     <div className="grid md:grid-cols-3 gap-8">
+     <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
       {painPoints.map((item) => (
        <div
         key={item.title}
-        className="group bg-slate-800/50 backdrop-blur-lg border border-slate-700/50 rounded-2xl p-8 hover:bg-slate-800 hover:border-sky-500/50 transition-all duration-500 hover:-translate-y-2 relative overflow-hidden"
+        className="group bg-white dark:bg-black border border-neutral-200 dark:border-zinc-800 rounded-2xl p-8 hover:border-neutral-300 dark:hover:border-zinc-700 hover:shadow-md dark:hover:shadow-none transition-all duration-300 hover:-translate-y-1 relative overflow-hidden"
        >
-        <div className="absolute inset-0 bg-gradient-to-br from-sky-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-        <div className="h-12 w-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center mb-5 relative z-10 group-hover:scale-110 transition-transform duration-500">
-         <item.icon className="h-6 w-6 text-sky-400" />
+        <div className="h-12 w-12 rounded-xl bg-neutral-100 dark:bg-zinc-900 border border-neutral-200 dark:border-zinc-800 flex items-center justify-center mb-5 relative z-10">
+         <item.icon className="h-6 w-6 text-sky-600 dark:text-sky-400" />
         </div>
-        <h3 className="text-xl font-semibold text-white mb-3 relative z-10">{item.title}</h3>
-        <p className="text-slate-400 leading-relaxed text-sm relative z-10">{item.desc}</p>
+        <h3 className="text-xl font-semibold text-foreground mb-3 relative z-10">{item.title}</h3>
+        <p className="text-neutral-600 dark:text-zinc-400 leading-relaxed text-sm relative z-10">{item.desc}</p>
        </div>
       ))}
      </div>
@@ -240,7 +240,7 @@ export default function LandingPage() {
    </section>
 
    {/* ── Bento Box Features ── */}
-   <section id="features" className="py-32 bg-muted/30">
+   <section id="features" className="py-32 bg-neutral-50/70 dark:bg-zinc-950 border-y border-neutral-200/70 dark:border-zinc-900 transition-colors duration-300">
     <div className="max-w-6xl mx-auto px-6 relative z-10">
      <div className="text-center mb-20">
       <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6">
@@ -260,48 +260,48 @@ export default function LandingPage() {
    </section>
 
    {/* ── Security & Privacy ── */}
-   <section id="security" className="py-24 bg-slate-900 text-white relative overflow-hidden">
-    <div className="absolute inset-0 bg-[url('/favicon.svg')] bg-center bg-no-repeat opacity-5 blur-3xl scale-150 pointer-events-none" />
+   <section id="security" className="py-24 bg-white dark:bg-black border-b border-neutral-200/70 dark:border-zinc-900 relative overflow-hidden transition-colors duration-300">
     <div className="max-w-6xl mx-auto px-6 relative z-10 flex flex-col md:flex-row items-center gap-12">
      <div className="md:w-1/2">
-      <h2 className="text-3xl md:text-5xl font-bold mb-6">Bank-Grade Security for Your Health Data</h2>
-      <p className="text-slate-400 text-lg leading-relaxed mb-8">
-       Your health information is extremely sensitive. That's why we engineered CareFlow AI with the highest standard of data protection protocols.
+      <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6 tracking-tight">
+       Privacy-First Security for Your Health Data
+      </h2>
+      <p className="text-neutral-600 dark:text-zinc-400 text-lg leading-relaxed mb-8">
+       Personal medical records require strict care. CareFlow AI is designed around encryption, strict role isolation, and clear user control over stored information.
       </p>
       <div className="space-y-6">
-       <div className="flex items-center gap-4">
-        <div className="h-12 w-12 rounded-full bg-sky-500/20 flex items-center justify-center shrink-0">
-         <Lock className="h-6 w-6 text-sky-400" />
+       <div className="flex items-start gap-4">
+        <div className="h-12 w-12 rounded-xl bg-neutral-100 dark:bg-zinc-900 border border-neutral-200 dark:border-zinc-800 flex items-center justify-center shrink-0">
+         <Lock className="h-5 w-5 text-foreground" />
         </div>
         <div>
-         <h4 className="font-semibold text-lg">End-to-End Encryption</h4>
-         <p className="text-slate-400 text-sm">All reports and chats are heavily encrypted at rest and in transit.</p>
+         <h4 className="font-semibold text-lg text-foreground">Encryption in Transit &amp; at Rest</h4>
+         <p className="text-neutral-600 dark:text-zinc-400 text-sm mt-0.5">Uploaded reports and session traffic are protected with TLS and encrypted cloud storage.</p>
         </div>
        </div>
-       <div className="flex items-center gap-4">
-        <div className="h-12 w-12 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0">
-         <UserCheck className="h-6 w-6 text-emerald-400" />
+       <div className="flex items-start gap-4">
+        <div className="h-12 w-12 rounded-xl bg-neutral-100 dark:bg-zinc-900 border border-neutral-200 dark:border-zinc-800 flex items-center justify-center shrink-0">
+         <UserCheck className="h-5 w-5 text-foreground" />
         </div>
         <div>
-         <h4 className="font-semibold text-lg">HIPAA Compliant Architecture</h4>
-         <p className="text-slate-400 text-sm">We strictly adhere to global health privacy standards.</p>
+         <h4 className="font-semibold text-lg text-foreground">Role-Based Access Control</h4>
+         <p className="text-neutral-600 dark:text-zinc-400 text-sm mt-0.5">Patient and provider portals are isolated using JWT authentication and scoped permissions.</p>
         </div>
        </div>
-       <div className="flex items-center gap-4">
-        <div className="h-12 w-12 rounded-full bg-sky-500/20 flex items-center justify-center shrink-0">
-         <FileKey className="h-6 w-6 text-sky-500" />
+       <div className="flex items-start gap-4">
+        <div className="h-12 w-12 rounded-xl bg-neutral-100 dark:bg-zinc-900 border border-neutral-200 dark:border-zinc-800 flex items-center justify-center shrink-0">
+         <FileKey className="h-5 w-5 text-foreground" />
         </div>
         <div>
-         <h4 className="font-semibold text-lg">100% Data Ownership</h4>
-         <p className="text-slate-400 text-sm">You control your data. Export or delete it permanently at any time.</p>
+         <h4 className="font-semibold text-lg text-foreground">Transparent Data Ownership</h4>
+         <p className="text-neutral-600 dark:text-zinc-400 text-sm mt-0.5">Review what is stored, manage consent preferences, or request deletion at any time.</p>
         </div>
        </div>
       </div>
      </div>
      <div className="md:w-1/2 flex justify-center">
-      <div className="relative w-72 h-72">
-       <div className="absolute inset-0 bg-sky-500 rounded-full blur-[80px] opacity-20 animate-pulse" />
-       <ShieldCheck className="w-full h-full text-sky-400 relative z-10" strokeWidth={1} />
+      <div className="relative w-64 h-64 sm:w-72 sm:h-72 rounded-3xl border border-neutral-200 dark:border-zinc-800 bg-neutral-50 dark:bg-zinc-950 flex items-center justify-center">
+       <ShieldCheck className="w-36 h-36 text-neutral-900 dark:text-white" strokeWidth={1.1} />
       </div>
      </div>
     </div>
@@ -319,9 +319,9 @@ export default function LandingPage() {
     <div className="flex w-[200vw] animate-[marquee_40s_linear_infinite] hover:[animation-play-state:paused] gap-8 px-4">
      {/* Double the array for seamless infinite scroll */}
      {[...testimonials, ...testimonials].map((test, i) => (
-      <div key={i} className="w-[84vw] max-w-[400px] shrink-0 bg-card/80 dark:bg-gradient-to-b dark:from-slate-900/90 dark:to-slate-800/90 backdrop-blur-xl border border-slate-200/60 dark:border-slate-800/60 p-6 sm:p-8 rounded-3xl shadow-sm hover:shadow-xl dark:hover:shadow-sky-900/20 hover:-translate-y-2 transition-all duration-300">
-       <div className="text-4xl text-sky-200 dark:text-sky-800/50 font-serif mb-4">"</div>
-       <p className="text-slate-700 dark:text-slate-200 text-lg leading-relaxed mb-8 italic">"{test.quote}"</p>
+      <div key={i} className="w-[84vw] max-w-[400px] shrink-0 bg-white dark:bg-zinc-950 border border-neutral-200 dark:border-zinc-800 p-6 sm:p-8 rounded-3xl shadow-sm hover:shadow-md dark:hover:shadow-none hover:-translate-y-1 transition-all duration-300">
+       <div className="text-4xl text-neutral-200 dark:text-zinc-800 font-serif mb-4">&ldquo;</div>
+       <p className="text-neutral-700 dark:text-zinc-200 text-lg leading-relaxed mb-8 italic">&ldquo;{test.quote}&rdquo;</p>
        <div className="flex items-center gap-4">
         <OpenPeepAvatar
           avatarId={test.avatarId}
@@ -348,41 +348,37 @@ export default function LandingPage() {
    </section>
 
    {/* ── FAQ ── */}
-   <section id="faq" className="py-32 bg-slate-50/50 dark:bg-slate-900/50">
+   <section id="faq" className="py-28 bg-neutral-50 dark:bg-zinc-950 border-t border-neutral-200/70 dark:border-zinc-900 transition-colors duration-300">
     <div className="max-w-6xl mx-auto px-6 relative z-10">
-     <div className="text-center mb-16">
-      <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4">Frequently Asked Questions</h2>
-      <p className="text-slate-500 dark:text-slate-400 text-xl">Everything you need to know about the platform.</p>
+     <div className="text-center mb-14">
+      <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4 tracking-tight">Frequently Asked Questions</h2>
+      <p className="text-neutral-600 dark:text-zinc-400 text-lg">Key details about reports, privacy, and how CareFlow AI works.</p>
      </div>
      <FAQAccordion />
     </div>
    </section>
 
    {/* ── Footer CTA ── */}
-   <section className="bg-sky-500 dark:bg-slate-900 relative overflow-hidden py-24 border-t dark:border-slate-800">
-    {/* Decorative background elements */}
-    <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-sky-400 dark:bg-sky-500/10 rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-    <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-sky-600 dark:bg-sky-500/10 rounded-full blur-3xl opacity-50 translate-y-1/2 -translate-x-1/3 pointer-events-none" />
-    
+   <section className="bg-neutral-950 dark:bg-black relative overflow-hidden py-24 border-t border-neutral-800 dark:border-zinc-900">
     <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
-     <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight">
+     <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 tracking-tight">
       Take Control of Your Health Today
      </h2>
-     <p className="text-sky-100 dark:text-slate-300 text-xl mb-12 max-w-2xl mx-auto leading-relaxed">
-      Join thousands of patients across India who are making informed healthcare decisions with our AI-powered platform.
+     <p className="text-neutral-400 text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
+      Centralize your lab reports, track daily medications, and keep your medical timeline organized in one place.
      </p>
      <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
       <Link
        href="/register"
-       className="w-full sm:w-auto bg-card text-sky-600 dark:text-sky-400 font-bold text-lg px-10 py-4 rounded-xl shadow-xl shadow-sky-900/20 dark:shadow-sky-500/10 hover:bg-slate-50 dark:hover:bg-slate-800 hover:scale-105 transition-all duration-300 border dark:border-slate-700"
+       className="w-full sm:w-auto bg-white text-neutral-950 font-semibold text-base px-8 py-3.5 rounded-full hover:bg-neutral-200 transition-colors"
       >
        Create Free Account
       </Link>
       <Link
        href="/login"
-       className="w-full sm:w-auto bg-transparent border-2 border-white/30 dark:border-slate-700 text-white dark:text-slate-300 font-semibold text-lg px-10 py-4 rounded-xl hover:border-white dark:hover:border-slate-500 hover:bg-card/10 dark:hover:bg-slate-800 transition-all duration-300"
+       className="w-full sm:w-auto bg-transparent border border-neutral-700 text-white font-semibold text-base px-8 py-3.5 rounded-full hover:border-neutral-500 hover:bg-white/5 transition-colors"
       >
-       Log In
+       Sign In
       </Link>
      </div>
     </div>

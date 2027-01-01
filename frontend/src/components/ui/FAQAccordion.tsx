@@ -6,20 +6,34 @@ import { cn } from "@/lib/utils"
 
 const faqs = [
  {
-  question: "Is my medical data secure?",
-  answer: "Absolutely. CareFlow AI uses state-of-the-art encryption and is fully HIPAA-compliant. Your data is strictly private and never shared with third parties without your explicit consent.",
+  question: "How is my medical data protected?",
+  answer:
+   "CareFlow AI encrypts records in transit and at rest, isolates patient and provider accounts with role-based access control, and never sells or shares your health records with advertisers.",
  },
  {
   question: "How accurate is the AI report analysis?",
-  answer: "Our AI is trained on millions of clinical data points and provides highly accurate, easy-to-understand summaries. However, it is an assistive tool and should not replace professional medical advice from your doctor.",
+  answer:
+   "Our OCR and language-model pipeline extracts key lab metrics and converts them into plain-language summaries. It is strictly an informational tool and does not replace professional medical advice, diagnosis, or emergency care.",
  },
  {
   question: "Can it help me find PM-JAY hospitals?",
-  answer: "Yes! Our Insurance Navigator connects directly with government databases to help you find empaneled hospitals for PM-JAY and other state schemes based on your specific required procedures.",
+  answer:
+   "Yes. The Insurance Navigator helps you explore PM-JAY and state scheme information alongside empaneled hospital options based on the procedures you need.",
  },
  {
   question: "What types of lab reports can I upload?",
-  answer: "You can upload blood tests (CBC, Lipid profiles, Thyroid), X-ray/MRI reports, and hospital discharge summaries in either PDF or image format (JPG/PNG).",
+  answer:
+   "You can upload blood tests (CBC, lipid profiles, thyroid panels), imaging summaries, prescriptions, and hospital discharge notes in PDF, JPG, or PNG format.",
+ },
+ {
+  question: "What cookies and browser storage does CareFlow use?",
+  answer:
+   "Only essential cookies and local storage are used by default for authentication, language preference, theme settings, and accessibility controls. You can review every item on our Cookie & Storage Policy page.",
+ },
+ {
+  question: "Can I export or delete my account data?",
+  answer:
+   "Yes. You remain the owner of your records and can manage or request deletion of your account data at any time. See our Privacy Policy for full details.",
  },
 ]
 
@@ -27,36 +41,39 @@ export function FAQAccordion() {
  const [openIndex, setOpenIndex] = useState<number | null>(0)
 
  return (
-  <div className="max-w-3xl mx-auto space-y-4">
+  <div className="max-w-3xl mx-auto space-y-3">
    {faqs.map((faq, index) => {
     const isOpen = openIndex === index
     return (
-     <div 
+     <div
       key={index}
       className={cn(
-       "border border-border rounded-2xl overflow-hidden transition-all duration-300",
-       isOpen ? "bg-card shadow-md border-sky-200 dark:border-sky-800 dark:bg-slate-900/50" : "bg-card/50 hover:bg-card"
+       "border rounded-2xl overflow-hidden transition-colors duration-200",
+       isOpen
+        ? "bg-white dark:bg-zinc-900 border-neutral-300 dark:border-zinc-700 shadow-sm"
+        : "bg-white/70 dark:bg-zinc-950 border-neutral-200 dark:border-zinc-800/80 hover:border-neutral-300 dark:hover:border-zinc-700"
       )}
      >
       <button
        onClick={() => setOpenIndex(isOpen ? null : index)}
-       className="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none"
+       className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left focus:outline-none"
+       aria-expanded={isOpen}
       >
        <span className="font-semibold text-foreground">{faq.question}</span>
-       <ChevronDown 
+       <ChevronDown
         className={cn(
-         "h-5 w-5 text-sky-500 transition-transform duration-300",
+         "h-5 w-5 text-neutral-500 dark:text-zinc-400 shrink-0 transition-transform duration-200",
          isOpen ? "rotate-180" : ""
-        )} 
+        )}
        />
       </button>
-      <div 
+      <div
        className={cn(
-        "px-6 overflow-hidden transition-all duration-300 ease-in-out",
-        isOpen ? "max-h-40 pb-5 opacity-100" : "max-h-0 opacity-0"
+        "px-6 overflow-hidden transition-all duration-200 ease-in-out",
+        isOpen ? "max-h-56 pb-5 opacity-100" : "max-h-0 opacity-0"
        )}
       >
-       <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">{faq.answer}</p>
+       <p className="text-neutral-600 dark:text-zinc-400 text-sm leading-relaxed">{faq.answer}</p>
       </div>
      </div>
     )
