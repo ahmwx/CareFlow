@@ -280,11 +280,11 @@ export function UseCasesSection() {
               <h3 className="text-xl font-semibold text-foreground tracking-tight mb-2.5">
                 {title}
               </h3>
-              <p className="text-sm text-neutral-600 dark:text-zinc-400 leading-relaxed mb-6 flex-1">
+              <p className="text-sm text-neutral-600 dark:text-zinc-400 leading-relaxed mb-6 md:min-h-[4.25rem]">
                 {summary}
               </p>
 
-              <ul className="space-y-2.5 pt-5 border-t border-neutral-200/70 dark:border-zinc-800/80 md:min-h-[5.75rem]">
+              <ul className="space-y-2.5 pt-5 border-t border-neutral-200/70 dark:border-zinc-800/80 flex-1">
                 {points.map((point) => (
                   <li
                     key={point}
