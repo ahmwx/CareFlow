@@ -58,11 +58,6 @@ async def analyze_report(ocr_text: str) -> dict:
         HumanMessage(content=REPORT_ANALYSIS_USER_PROMPT.format(ocr_text=ocr_text[:4000]))
     ]
 
-    # Use Groq exclusively
-    groq_api_key = os.getenv("GROQ_API_KEY")
-    if not groq_api_key or groq_api_key.strip() == "":
-        raise ValueError("GROQ_API_KEY is missing. Analysis cannot function.")
-        
     from app.ai.model_provider import ainvoke_with_model_fallback
     try:
         response = await ainvoke_with_model_fallback(

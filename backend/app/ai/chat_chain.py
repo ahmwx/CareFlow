@@ -1,5 +1,3 @@
-from langchain_groq import ChatGroq
-
 from app.ai.prompts import CHAT_SYSTEM_PROMPT
 from app.ai.vector_store import load_patient_retriever
 from typing import AsyncGenerator, AsyncIterator
