@@ -126,85 +126,69 @@ function RegisterContent() {
  }
 
  return (
-  <div className="min-h-screen bg-slate-50 dark:bg-black flex flex-col md:flex-row relative overflow-hidden font-sans">
-   {/* LEFT SIDE - CLEAN BRAND VISUAL PANEL */}
-   <div className="hidden md:flex w-full md:w-5/12 lg:w-1/2 relative flex-col justify-between p-10 lg:p-14 bg-white dark:bg-black text-slate-900 dark:text-white overflow-hidden z-10 border-r border-slate-200/80 dark:border-zinc-900 transition-colors">
-    
-    {/* Subtle Ambient Radial Gradients */}
-    <div className="absolute top-0 left-0 w-[45rem] h-[45rem] bg-sky-100/70 dark:bg-sky-500/10 rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
-    <div className="absolute bottom-0 right-0 w-[35rem] h-[35rem] bg-emerald-100/50 dark:bg-emerald-500/5 rounded-full blur-[80px] translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
-
-    {/* Healthcare AI Neural Network SVG */}
-    <div className="absolute inset-0 opacity-40 dark:opacity-20 pointer-events-none">
-      <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-        <path d="M10,20 Q30,10 50,30 T90,20" fill="none" stroke="currentColor" strokeWidth="0.2" className="text-sky-400 dark:text-sky-600 animate-pulse" />
-        <path d="M20,80 Q40,90 60,70 T100,80" fill="none" stroke="currentColor" strokeWidth="0.2" className="text-sky-400 dark:text-sky-600 animate-pulse" style={{ animationDelay: '1s' }} />
-        <path d="M10,20 L20,80 M50,30 L60,70 M90,20 L100,80" fill="none" stroke="currentColor" strokeWidth="0.1" className="text-sky-300 dark:text-zinc-800" />
-        <circle cx="10" cy="20" r="0.8" className="fill-sky-400 dark:fill-sky-500 animate-ping" style={{ animationDuration: '3s' }} />
-        <circle cx="50" cy="30" r="1.2" className="fill-sky-500 dark:fill-sky-400 animate-pulse" />
-        <circle cx="90" cy="20" r="0.8" className="fill-sky-400 dark:fill-sky-500 animate-ping" style={{ animationDuration: '4s' }} />
-        <circle cx="20" cy="80" r="1" className="fill-sky-500 dark:fill-sky-400" />
-        <circle cx="60" cy="70" r="1.5" className="fill-emerald-400 dark:fill-emerald-500 animate-pulse" />
-      </svg>
-    </div>
-
-    {/* Status Badges */}
-    <div className="hidden lg:flex absolute top-28 right-8 xl:right-12 z-10">
-      <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/90 dark:bg-zinc-900/90 border border-slate-200/80 dark:border-zinc-800 shadow-sm text-xs font-medium text-slate-700 dark:text-zinc-300 backdrop-blur-sm">
-        <UserCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-        <span>Identity Verified</span>
-      </div>
-    </div>
-    
-    <div className="hidden lg:flex absolute bottom-40 right-8 xl:right-12 z-10">
-      <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/90 dark:bg-zinc-900/90 border border-slate-200/80 dark:border-zinc-800 shadow-sm text-xs font-medium text-slate-700 dark:text-zinc-300 backdrop-blur-sm">
-        <ShieldCheck className="w-3.5 h-3.5 text-sky-500" />
-        <span>HIPAA Compliant</span>
-      </div>
-    </div>
+  <div className="min-h-[100dvh] bg-neutral-50 dark:bg-black flex flex-col md:flex-row relative overflow-x-clip font-sans">
+   {/* LEFT SIDE - CLEAN BRAND PANEL */}
+   <div className="hidden md:flex w-full md:w-5/12 lg:w-1/2 relative flex-col justify-between p-10 lg:p-14 bg-white dark:bg-zinc-950 text-foreground overflow-hidden z-10 border-r border-neutral-200 dark:border-zinc-900 transition-colors">
+    {/* Subtle static radial sheen */}
+    <div
+     className="absolute inset-0 pointer-events-none"
+     style={{
+      backgroundImage:
+       "radial-gradient(circle at 15% 15%, rgba(5,151,241,0.09) 0%, transparent 45%), radial-gradient(circle at 85% 85%, rgba(7,172,134,0.08) 0%, transparent 45%)",
+     }}
+    />
+    <div
+     className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none"
+     style={{
+      backgroundImage: "radial-gradient(currentColor 1px, transparent 1px)",
+      backgroundSize: "32px 32px",
+     }}
+    />
 
     <div className="relative z-20">
-     <Link href="/" className="inline-flex items-center gap-2.5 mb-12 hover:opacity-85 transition-opacity cursor-pointer group">
-      <Image src="/favicon.svg" alt="CareFlow Logo" width={34} height={34} className="drop-shadow-sm" />
-      <span className="font-brand font-bold text-2xl tracking-tight text-slate-900 dark:text-white">CareFlow <span className="text-sky-500">AI</span></span>
+     <Link href="/" className="inline-flex items-center gap-2.5 hover:opacity-85 transition-opacity cursor-pointer">
+      <Image src="/favicon.svg" alt="CareFlow Logo" width={34} height={34} />
+      <span className="font-brand font-bold text-2xl tracking-tight text-foreground">CareFlow <span className="text-sky-500">AI</span></span>
      </Link>
-     
-     <div className="max-w-md mt-14 space-y-4">
-      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 dark:bg-zinc-900 border border-sky-200/70 dark:border-zinc-800">
-        <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-        </span>
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-300">Join the Network</span>
-      </div>
-      <h1 className="text-3xl lg:text-4xl font-heading font-extrabold leading-tight tracking-tight text-slate-900 dark:text-white">
-       {role === "patient" ? (
-         <>Your Health, <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-sky-600 to-emerald-500 dark:from-sky-300 dark:to-emerald-300">Decoded by AI.</span></>
-       ) : (
-         <>Empowering <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-sky-600 to-emerald-500 dark:from-sky-300 dark:to-emerald-300">Healthcare Providers.</span></>
-       )}
-      </h1>
-      <p className="text-slate-600 dark:text-zinc-400 text-sm leading-relaxed font-normal max-w-sm">
-       {role === "patient" 
-         ? "Create your secure patient account to access personalized health timelines and AI insights." 
-         : "Join the CareFlow network to securely access patient records, prescribe medications, and review labs."}
-      </p>
-     </div>
     </div>
-    
-    <div className="relative z-20 flex items-center gap-2.5 text-xs font-medium text-slate-600 dark:text-zinc-400 bg-slate-100/80 dark:bg-zinc-900/80 w-fit px-4 py-2 rounded-xl border border-slate-200/70 dark:border-zinc-800">
-      <ShieldCheck className="w-4 h-4 text-emerald-500" />
-      <span>Enterprise Grade Security & HIPAA Compliant</span>
+
+    <div className="relative z-20 max-w-md space-y-4 my-auto py-12">
+     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 dark:bg-zinc-900 border border-neutral-200 dark:border-zinc-800">
+      <span className="h-2 w-2 rounded-full bg-[#07AC86]" />
+      <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-700 dark:text-zinc-300">
+       {role === "patient" ? "Patient Registration" : "Provider Registration"}
+      </span>
+     </div>
+     <h1 className="text-3xl lg:text-5xl font-heading font-extrabold leading-[1.1] tracking-tight text-foreground">
+      {role === "patient" ? (
+       <>Your Health, <br /><span className="text-sky-600 dark:text-sky-400">Clear &amp; Organized.</span></>
+      ) : (
+       <>Connected Care <br /><span className="text-sky-600 dark:text-sky-400">for Providers.</span></>
+      )}
+     </h1>
+     <p className="text-neutral-600 dark:text-zinc-400 text-sm lg:text-base leading-relaxed max-w-sm">
+      {role === "patient"
+       ? "Create your account to organize lab reports, track daily medications, and keep your health timeline in one place."
+       : "Join the CareFlow portal to review patient histories, manage appointments, and update prescriptions securely."}
+     </p>
+    </div>
+
+    <div className="relative z-20 flex items-center gap-2.5 text-xs font-medium text-neutral-600 dark:text-zinc-400">
+     <ShieldCheck className="w-4 h-4 text-[#07AC86] shrink-0" />
+     <span>Encrypted sessions · Role-based privacy controls</span>
     </div>
    </div>
 
-   {/* RIGHT SIDE - HANDCRAFTED COMPACT FORM */}
-   <div className="w-full md:w-7/12 lg:w-1/2 flex items-center justify-center p-6 sm:p-10 relative bg-slate-50/50 dark:bg-black overflow-y-auto">
-    
-    <div className="w-full max-w-[480px] relative z-10 py-6">
-     
-     {/* Card Container */}
-     <div className="bg-white dark:bg-zinc-950 border border-slate-200/90 dark:border-zinc-800/90 p-6 sm:p-8 rounded-2xl shadow-xl shadow-slate-200/50 dark:shadow-none">
+   {/* RIGHT SIDE - VERTICALLY & HORIZONTALLY CENTERED FORM */}
+   <div className="flex-1 min-h-[100dvh] md:min-h-0 w-full md:w-7/12 lg:w-1/2 flex flex-col items-center justify-center p-4 sm:p-8 lg:p-10 relative bg-neutral-50 dark:bg-black overflow-y-auto">
+    {/* Mobile brand lockup */}
+    <Link href="/" className="md:hidden inline-flex items-center gap-2 mb-5 hover:opacity-85 transition-opacity">
+     <Image src="/favicon.svg" alt="CareFlow Logo" width={30} height={30} />
+     <span className="font-brand font-bold text-xl tracking-tight text-foreground">CareFlow <span className="text-sky-500">AI</span></span>
+    </Link>
+
+    <div className="w-full max-w-[480px] relative z-10 py-2">
+     <div className="bg-white dark:bg-zinc-950 border border-neutral-200 dark:border-zinc-800 p-6 sm:p-8 rounded-2xl shadow-sm dark:shadow-none">
        
        <div className="mb-5">
         <h2 className="text-2xl font-heading font-bold text-slate-900 dark:text-white tracking-tight">Create an Account</h2>

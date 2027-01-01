@@ -1,14 +1,24 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import { Link } from "@/i18n/routing"
 import Image from "next/image"
+import { Menu, X } from "lucide-react"
 import { motion, useScroll, useSpring, useTransform } from "framer-motion"
 
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { LanguageSwitcher } from "@/components/ui/language-switcher"
 import { useTranslations } from "next-intl"
 
+const navItems = [
+ { label: "Features", href: "#features" },
+ { label: "How It Works", href: "#how-it-works" },
+ { label: "Use Cases", href: "#use-cases" },
+ { label: "FAQ", href: "#faq" },
+]
+
 export function LandingNavbar() {
+ const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
  const { scrollY } = useScroll()
 
  // Spring-damped scroll value eliminates discrete mouse-wheel stepping for silky motion
@@ -39,10 +49,98 @@ export function LandingNavbar() {
 
  const tAuth = useTranslations("Auth")
 
+ // Close mobile drawer on Escape
+ useEffect(() => {
+  if (!mobileMenuOpen) return
+  const onKeyDown = (e: KeyboardEvent) => {
+   if (e.key === "Escape") setMobileMenuOpen(false)
+  }
+  window.addEventListener("keydown", onKeyDown)
+  return () => window.removeEventListener("keydown", onKeyDown)
+ }, [mobileMenuOpen])
+
  return (
   <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
-   <div className="relative mx-auto w-full max-w-[1440px] flex items-center justify-between lg:justify-center gap-2">
-    {/* Primary Navbar — centered relative to the full viewport on lg+ */}
+   {/* MOBILE NAVBAR (< lg): Logo left + clean hamburger right — zero overlap at any width */}
+   <div className="lg:hidden pointer-events-auto relative mx-auto w-full max-w-2xl">
+    <div className="flex items-center justify-between h-14 px-4 rounded-2xl bg-white/90 dark:bg-zinc-950/90 backdrop-blur-xl border border-neutral-200/80 dark:border-zinc-800/80 shadow-sm">
+     <Link
+      href="/"
+      onClick={() => setMobileMenuOpen(false)}
+      className="flex items-center gap-2 shrink-0"
+     >
+      <Image
+       src="/favicon.svg"
+       alt="CareFlow AI Logo"
+       width={28}
+       height={28}
+       className="h-7 w-7"
+       priority
+      />
+      <span className="font-brand text-lg font-bold tracking-tight whitespace-nowrap text-foreground">
+       CareFlow <span className="text-sky-500 dark:text-sky-400">AI</span>
+      </span>
+     </Link>
+
+     <button
+      type="button"
+      onClick={() => setMobileMenuOpen((prev) => !prev)}
+      aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+      aria-expanded={mobileMenuOpen}
+      className="inline-flex items-center justify-center h-10 w-10 rounded-xl text-foreground hover:bg-neutral-100 dark:hover:bg-zinc-900 transition-colors"
+     >
+      {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+     </button>
+    </div>
+
+    {/* Mobile Dropdown Sheet */}
+    {mobileMenuOpen && (
+     <div className="mt-2 rounded-2xl border border-neutral-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl shadow-xl p-4 space-y-4">
+      <nav className="flex flex-col space-y-1" aria-label="Mobile navigation">
+       {navItems.map((item) => (
+        <a
+         key={item.href}
+         href={item.href}
+         onClick={() => setMobileMenuOpen(false)}
+         className="px-3 py-2.5 rounded-xl text-sm font-medium text-neutral-700 dark:text-zinc-200 hover:bg-neutral-100 dark:hover:bg-zinc-900 transition-colors"
+        >
+         {item.label}
+        </a>
+       ))}
+      </nav>
+
+      <div className="flex items-center justify-between pt-3 border-t border-neutral-200 dark:border-zinc-800 px-1">
+       <span className="text-xs font-medium text-neutral-500 dark:text-zinc-400">
+        Appearance &amp; Language
+       </span>
+       <div className="flex items-center gap-2">
+        <ThemeToggle />
+        <LanguageSwitcher />
+       </div>
+      </div>
+
+      <div className="grid grid-cols-2 gap-2.5 pt-2">
+       <Link
+        href="/login"
+        onClick={() => setMobileMenuOpen(false)}
+        className="h-10 rounded-xl border border-neutral-300 dark:border-zinc-700 text-foreground text-sm font-semibold flex items-center justify-center hover:bg-neutral-100 dark:hover:bg-zinc-900 transition-colors"
+       >
+        {tAuth("signIn")}
+       </Link>
+       <Link
+        href="/register"
+        onClick={() => setMobileMenuOpen(false)}
+        className="h-10 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-semibold flex items-center justify-center transition-colors"
+       >
+        {tAuth("signUp")}
+       </Link>
+      </div>
+     </div>
+    )}
+   </div>
+
+   {/* DESKTOP NAVBAR (lg+): Centered spring-morphed pill + right utility controls */}
+   <div className="hidden lg:flex relative mx-auto w-full max-w-[1440px] items-center justify-center gap-2">
     <motion.nav
      style={{
       maxWidth: navMaxWidth,
@@ -53,26 +151,19 @@ export function LandingNavbar() {
       borderRadius: navRadius,
       boxShadow: navShadow,
      }}
-     className="pointer-events-auto flex-1 min-w-0 lg:flex-none lg:w-[calc(100vw-240px)] flex items-center justify-between gap-2 relative z-10 will-change-[max-width,padding,border-radius]"
+     className="pointer-events-auto flex-none w-[calc(100vw-240px)] flex items-center justify-between gap-2 relative z-10 will-change-[max-width,padding,border-radius]"
     >
-     {/* Animated surface layer so backdrop-blur + border fade in fluidly */}
      <motion.div
-      style={{
-       opacity: bgOpacity,
-       borderRadius: navRadius,
-      }}
+      style={{ opacity: bgOpacity, borderRadius: navRadius }}
       className="absolute inset-0 bg-card/90 backdrop-blur-xl -z-10 will-change-[opacity,border-radius]"
      />
      <motion.div
-      style={{
-       opacity: borderOpacity,
-       borderRadius: navRadius,
-      }}
+      style={{ opacity: borderOpacity, borderRadius: navRadius }}
       className="pointer-events-none absolute inset-0 border border-border -z-10"
      />
 
      {/* Logo */}
-     <Link href="/" className="flex items-center gap-1.5 sm:gap-2 shrink-0 min-w-0">
+     <Link href="/" className="flex items-center gap-2 shrink-0 min-w-0">
       <motion.div style={{ width: logoSize, height: logoSize }} className="relative shrink-0">
        <Image
         src="/favicon.svg"
@@ -82,24 +173,29 @@ export function LandingNavbar() {
         priority
        />
       </motion.div>
-      <span className="font-brand text-base sm:text-xl font-bold tracking-tight whitespace-nowrap text-foreground">
+      <span className="font-brand text-xl font-bold tracking-tight whitespace-nowrap text-foreground">
        CareFlow <span className="text-sky-500 dark:text-sky-400">AI</span>
       </span>
      </Link>
 
-     {/* Nav Links — pinned dead-center on the viewport */}
-     <div className="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium text-slate-600 dark:text-slate-300 lg:absolute lg:left-1/2 lg:-translate-x-1/2 whitespace-nowrap">
-      <a href="#features" className="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Features</a>
-      <a href="#how-it-works" className="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">How It Works</a>
-      <a href="#use-cases" className="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Use Cases</a>
-      <a href="#faq" className="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">FAQ</a>
+     {/* Dead-center nav links */}
+     <div className="flex items-center gap-6 xl:gap-8 text-sm font-medium text-slate-600 dark:text-slate-300 absolute left-1/2 -translate-x-1/2 whitespace-nowrap">
+      {navItems.map((item) => (
+       <a
+        key={item.href}
+        href={item.href}
+        className="hover:text-sky-500 dark:hover:text-sky-400 transition-colors"
+       >
+        {item.label}
+       </a>
+      ))}
      </div>
 
-     {/* CTA Buttons — continuously interpolated padding & radius (zero snap on scroll or refresh) */}
-     <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+     {/* CTAs */}
+     <div className="flex items-center gap-2 shrink-0">
       <Link
        href="/login"
-       className="hidden sm:inline-flex text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors px-2.5 md:px-3.5 py-2 whitespace-nowrap text-center"
+       className="inline-flex text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors px-3.5 py-2 whitespace-nowrap text-center"
       >
        {tAuth("signIn")}
       </Link>
@@ -109,7 +205,7 @@ export function LandingNavbar() {
       >
        <Link
         href="/register"
-        className="block text-xs sm:text-sm font-semibold text-white shadow-sm whitespace-nowrap text-center"
+        className="block text-sm font-semibold text-white shadow-sm whitespace-nowrap text-center"
        >
         <motion.span
          style={{ paddingLeft: btnPx, paddingRight: btnPx, paddingTop: btnPy, paddingBottom: btnPy }}
@@ -122,8 +218,8 @@ export function LandingNavbar() {
      </div>
     </motion.nav>
 
-    {/* Utility controls: inline on < lg, anchored right on lg+ so navbar stays centered */}
-    <div className="pointer-events-auto flex items-center gap-1 sm:gap-2 shrink-0 lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 z-10">
+    {/* Utility controls anchored right on lg+ */}
+    <div className="pointer-events-auto flex items-center gap-2 shrink-0 absolute right-0 top-1/2 -translate-y-1/2 z-10">
      <ThemeToggle />
      <LanguageSwitcher />
     </div>
