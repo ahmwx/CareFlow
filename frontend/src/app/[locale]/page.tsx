@@ -113,7 +113,7 @@ export default function LandingPage() {
    <LandingNavbar />
 
    {/* ── Hero ── */}
-   <section className="relative pt-32 pb-24 lg:pt-48 lg:pb-32 overflow-hidden">
+   <section className="relative min-h-[min(100svh,840px)] flex flex-col justify-center pt-24 pb-10 lg:pt-28 lg:pb-12 overflow-hidden">
     <HeroDoodles />
     {/* Subtle Ambient Dark Mode Glow */}
     <div className="hidden dark:block absolute top-1/4 left-1/2 -translate-x-1/2 w-[720px] h-[520px] bg-sky-500/[0.06] rounded-full blur-[120px] pointer-events-none -z-10" />
